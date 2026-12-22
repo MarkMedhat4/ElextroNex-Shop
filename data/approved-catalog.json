@@ -1,0 +1,836 @@
+{
+  "categories": [
+    {
+      "slug": "electronic-components",
+      "name_en": "Electronic Components",
+      "name_ar": "المكونات الإلكترونية",
+      "sort_order": 1
+    },
+    {
+      "slug": "microcontrollers-boards",
+      "name_en": "Microcontrollers & Development Boards",
+      "name_ar": "المتحكمات الدقيقة ولوحات التطوير",
+      "sort_order": 2
+    },
+    {
+      "slug": "sensors",
+      "name_en": "Sensors",
+      "name_ar": "الحساسات",
+      "sort_order": 3
+    },
+    {
+      "slug": "wires-connectors",
+      "name_en": "Wires & Connectors",
+      "name_ar": "الأسلاك والموصلات",
+      "sort_order": 4
+    },
+    {
+      "slug": "modules-displays",
+      "name_en": "Modules & Displays",
+      "name_ar": "الوحدات والشاشات",
+      "sort_order": 5
+    },
+    {
+      "slug": "motors-actuators",
+      "name_en": "Motors & Actuators",
+      "name_ar": "المحركات والمضخات",
+      "sort_order": 6
+    },
+    {
+      "slug": "power-supply",
+      "name_en": "Power Supply",
+      "name_ar": "مصادر التغذية",
+      "sort_order": 7
+    },
+    {
+      "slug": "prototyping-assembly",
+      "name_en": "Prototyping & Assembly",
+      "name_ar": "مستلزمات التجميع والتجارب",
+      "sort_order": 8
+    },
+    {
+      "slug": "calibration-materials",
+      "name_en": "Calibration Materials",
+      "name_ar": "مواد المعايرة",
+      "sort_order": 9
+    },
+    {
+      "slug": "robotics-kits",
+      "name_en": "Robotics & Kits",
+      "name_ar": "الروبوتات والمجموعات",
+      "sort_order": 10
+    }
+  ],
+  "products": [
+    {
+      "sku": "ENX-EC-001",
+      "slug": "not-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "NOT Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة NOT",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-002",
+      "slug": "and-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "AND Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة AND",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-003",
+      "slug": "or-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "OR Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة OR",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-004",
+      "slug": "xor-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "XOR Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة XOR",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-005",
+      "slug": "xnor-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "XNOR Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة XNOR",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-006",
+      "slug": "nand-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "NAND Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة NAND",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-007",
+      "slug": "nor-logic-gate-ic",
+      "category": "electronic-components",
+      "name_en": "NOR Logic Gate IC",
+      "name_ar": "دائرة متكاملة بوابة NOR",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-008",
+      "slug": "capacitor",
+      "category": "electronic-components",
+      "name_en": "Capacitor",
+      "name_ar": "مكثف",
+      "price_cents": 100,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-009",
+      "slug": "ceramic-capacitor-22pf",
+      "category": "electronic-components",
+      "name_en": "Ceramic Capacitor 22pF",
+      "name_ar": "مكثف سيراميك 22pF",
+      "price_cents": 100,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-010",
+      "slug": "ceramic-capacitor-100nf",
+      "category": "electronic-components",
+      "name_en": "Ceramic Capacitor 100nF",
+      "name_ar": "مكثف سيراميك 100nF",
+      "price_cents": 100,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-011",
+      "slug": "electrolytic-capacitor-470uf-25v",
+      "category": "electronic-components",
+      "name_en": "Electrolytic Capacitor 470µF 25V",
+      "name_ar": "مكثف إلكتروليتي 470µF 25V",
+      "price_cents": 500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-012",
+      "slug": "led-red",
+      "category": "electronic-components",
+      "name_en": "LED Red",
+      "name_ar": "ثنائي ضوئي LED أحمر",
+      "price_cents": 200,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-013",
+      "slug": "led-green",
+      "category": "electronic-components",
+      "name_en": "LED Green",
+      "name_ar": "ثنائي ضوئي LED أخضر",
+      "price_cents": 200,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-014",
+      "slug": "led-blue",
+      "category": "electronic-components",
+      "name_en": "LED Blue",
+      "name_ar": "ثنائي ضوئي LED أزرق",
+      "price_cents": 200,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-015",
+      "slug": "resistor-pack-of-10",
+      "category": "electronic-components",
+      "name_en": "Resistor (pack of 10)",
+      "name_ar": "مقاومة (عبوة 10 قطع)",
+      "price_cents": 100,
+      "unit": "pack",
+      "pack_size": 10
+    },
+    {
+      "sku": "ENX-EC-016",
+      "slug": "bjt-transistor",
+      "category": "electronic-components",
+      "name_en": "BJT Transistor",
+      "name_ar": "ترانزستور BJT",
+      "price_cents": 100,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-017",
+      "slug": "mosfet",
+      "category": "electronic-components",
+      "name_en": "MOSFET",
+      "name_ar": "ترانزستور MOSFET",
+      "price_cents": 5000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-018",
+      "slug": "1n4007-diode",
+      "category": "electronic-components",
+      "name_en": "1N4007 Diode",
+      "name_ar": "ديود 1N4007",
+      "price_cents": 100,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-019",
+      "slug": "dip-switch-8-pin",
+      "category": "electronic-components",
+      "name_en": "DIP Switch 8-Pin",
+      "name_ar": "مفتاح DIP ثماني الأطراف",
+      "price_cents": 1500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-020",
+      "slug": "push-button-large",
+      "category": "electronic-components",
+      "name_en": "Push Button Large",
+      "name_ar": "زر ضغط كبير",
+      "price_cents": 200,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-021",
+      "slug": "push-button-small",
+      "category": "electronic-components",
+      "name_en": "Push Button Small",
+      "name_ar": "زر ضغط صغير",
+      "price_cents": 100,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-022",
+      "slug": "relay-module-1-channel-5v",
+      "category": "electronic-components",
+      "name_en": "Relay Module 1-Channel 5V",
+      "name_ar": "وحدة ريلاي قناة واحدة 5V",
+      "price_cents": 3000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-023",
+      "slug": "magnetic-buzzer-3v-12mm",
+      "category": "electronic-components",
+      "name_en": "Magnetic Buzzer 3V 12mm",
+      "name_ar": "بازر مغناطيسي 3V 12mm",
+      "price_cents": 1000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-EC-024",
+      "slug": "buzzer-sfm-20b",
+      "category": "electronic-components",
+      "name_en": "Buzzer SFM-20B",
+      "name_ar": "بازر SFM-20B",
+      "price_cents": 1000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MB-001",
+      "slug": "esp32-development-board",
+      "category": "microcontrollers-boards",
+      "name_en": "ESP32 Development Board",
+      "name_ar": "لوحة تطوير ESP32",
+      "price_cents": 30000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MB-002",
+      "slug": "arduino-uno-r3",
+      "category": "microcontrollers-boards",
+      "name_en": "Arduino Uno R3",
+      "name_ar": "أردوينو أونو R3",
+      "price_cents": 50000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MB-003",
+      "slug": "atmega32",
+      "category": "microcontrollers-boards",
+      "name_en": "ATmega32",
+      "name_ar": "متحكم ATmega32",
+      "price_cents": 65000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MB-004",
+      "slug": "atmega32a-pu-dip-40",
+      "category": "microcontrollers-boards",
+      "name_en": "ATmega32A-PU (DIP-40)",
+      "name_ar": "متحكم ATmega32A-PU (DIP-40)",
+      "price_cents": 25000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MB-005",
+      "slug": "tiva-c-launchpad-tm4c123gxl",
+      "category": "microcontrollers-boards",
+      "name_en": "Tiva C LaunchPad TM4C123GXL",
+      "name_ar": "لوحة Tiva C LaunchPad TM4C123GXL",
+      "price_cents": 300000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-001",
+      "slug": "ph-sensor",
+      "category": "sensors",
+      "name_en": "PH Sensor",
+      "name_ar": "حساس درجة الحموضة PH",
+      "price_cents": 400,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-002",
+      "slug": "tds-sensor-with-board-module",
+      "category": "sensors",
+      "name_en": "TDS Sensor with Board Module",
+      "name_ar": "حساس TDS مع وحدة الدائرة",
+      "price_cents": 50000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-003",
+      "slug": "turbidity-sensor-with-board-module",
+      "category": "sensors",
+      "name_en": "Turbidity Sensor with Board Module",
+      "name_ar": "حساس العكارة مع وحدة الدائرة",
+      "price_cents": 50000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-004",
+      "slug": "ds18b20-waterproof-temperature-sensor",
+      "category": "sensors",
+      "name_en": "DS18B20 Waterproof Temperature Sensor",
+      "name_ar": "حساس حرارة DS18B20 مقاوم للماء",
+      "price_cents": 4000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-005",
+      "slug": "ds18b20-temperature-sensor-adapter-module",
+      "category": "sensors",
+      "name_en": "DS18B20 Temperature Sensor Adapter Module",
+      "name_ar": "وحدة محول حساس الحرارة DS18B20",
+      "price_cents": 4000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-006",
+      "slug": "water-flow-sensor-yf-s201c",
+      "category": "sensors",
+      "name_en": "Water Flow Sensor YF-S201C",
+      "name_ar": "حساس تدفق المياه YF-S201C",
+      "price_cents": 30000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-007",
+      "slug": "water-level-sensor",
+      "category": "sensors",
+      "name_en": "Water Level Sensor",
+      "name_ar": "حساس مستوى المياه",
+      "price_cents": 10000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-008",
+      "slug": "water-level-float-switch",
+      "category": "sensors",
+      "name_en": "Water Level Float Switch",
+      "name_ar": "مفتاح عوامة مستوى المياه",
+      "price_cents": 9000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-009",
+      "slug": "mq-5-gas-sensor-module",
+      "category": "sensors",
+      "name_en": "MQ-5 Gas Sensor Module",
+      "name_ar": "وحدة حساس الغاز MQ-5",
+      "price_cents": 9000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-010",
+      "slug": "ldr-gl5537-2-pieces",
+      "category": "sensors",
+      "name_en": "LDR GL5537 (2 Pieces)",
+      "name_ar": "مقاومة ضوئية LDR GL5537 (قطعتان)",
+      "price_cents": 500,
+      "unit": "pack",
+      "pack_size": 2
+    },
+    {
+      "sku": "ENX-S-011",
+      "slug": "soil-moisture-sensor",
+      "category": "sensors",
+      "name_en": "Soil Moisture Sensor",
+      "name_ar": "حساس رطوبة التربة",
+      "price_cents": 5000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-012",
+      "slug": "sr501-pir-motion-sensor",
+      "category": "sensors",
+      "name_en": "SR501 PIR Motion Sensor",
+      "name_ar": "حساس حركة PIR SR501",
+      "price_cents": 7000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-013",
+      "slug": "water-leakage-detector-5c-05",
+      "category": "sensors",
+      "name_en": "Water Leakage Detector 5C-05",
+      "name_ar": "كاشف تسرب المياه 5C-05",
+      "price_cents": 11000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-S-014",
+      "slug": "ads1115-16-bit-adc-4-channel",
+      "category": "sensors",
+      "name_en": "ADS1115 16-Bit ADC 4-Channel",
+      "name_ar": "محول ADS1115 رقمي 16 بت 4 قنوات",
+      "price_cents": 30000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-001",
+      "slug": "jumper-wire-male-to-male-10-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Male to Male 10 cm",
+      "name_ar": "سلك توصيل ذكر إلى ذكر 10 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-002",
+      "slug": "jumper-wire-male-to-male-20-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Male to Male 20 cm",
+      "name_ar": "سلك توصيل ذكر إلى ذكر 20 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-003",
+      "slug": "jumper-wire-male-to-male-30-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Male to Male 30 cm",
+      "name_ar": "سلك توصيل ذكر إلى ذكر 30 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-004",
+      "slug": "jumper-wire-female-to-female-10-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Female to Female 10 cm",
+      "name_ar": "سلك توصيل أنثى إلى أنثى 10 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-005",
+      "slug": "jumper-wire-female-to-female-20-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Female to Female 20 cm",
+      "name_ar": "سلك توصيل أنثى إلى أنثى 20 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-006",
+      "slug": "jumper-wire-female-to-female-30-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Female to Female 30 cm",
+      "name_ar": "سلك توصيل أنثى إلى أنثى 30 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-007",
+      "slug": "jumper-wire-male-to-female-10-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Male to Female 10 cm",
+      "name_ar": "سلك توصيل ذكر إلى أنثى 10 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-008",
+      "slug": "jumper-wire-male-to-female-20-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Male to Female 20 cm",
+      "name_ar": "سلك توصيل ذكر إلى أنثى 20 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-009",
+      "slug": "jumper-wire-male-to-female-30-cm",
+      "category": "wires-connectors",
+      "name_en": "Jumper Wire Male to Female 30 cm",
+      "name_ar": "سلك توصيل ذكر إلى أنثى 30 سم",
+      "price_cents": 100,
+      "unit": "wire",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-010",
+      "slug": "phr-2-jst-ph-connector-with-cable",
+      "category": "wires-connectors",
+      "name_en": "PHR-2 JST-PH Connector with Cable",
+      "name_ar": "موصل PHR-2 JST-PH مع كابل",
+      "price_cents": 375,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-011",
+      "slug": "male-pin-header-40",
+      "category": "wires-connectors",
+      "name_en": "Male Pin Header 40",
+      "name_ar": "دبوس ذكر Pin Header 40",
+      "price_cents": 500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-012",
+      "slug": "female-pin-header-40",
+      "category": "wires-connectors",
+      "name_en": "Female Pin Header 40",
+      "name_ar": "دبوس أنثى Pin Header 40",
+      "price_cents": 500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-013",
+      "slug": "terminal-block-2-pin",
+      "category": "wires-connectors",
+      "name_en": "Terminal Block 2 Pin",
+      "name_ar": "مشبك توصيل Terminal Block 2 طرف",
+      "price_cents": 1000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-WC-014",
+      "slug": "dc-jack-female-wire",
+      "category": "wires-connectors",
+      "name_en": "DC Jack Female + Wire",
+      "name_ar": "مقبس DC أنثى مع سلك",
+      "price_cents": 1000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-001",
+      "slug": "character-lcd-16x2",
+      "category": "modules-displays",
+      "name_en": "Character LCD 16×2",
+      "name_ar": "شاشة LCD حروف 16×2",
+      "price_cents": 11000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-002",
+      "slug": "i2c-module-for-lcd",
+      "category": "modules-displays",
+      "name_en": "I2C Module for LCD",
+      "name_ar": "وحدة I2C لشاشة LCD",
+      "price_cents": 4000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-003",
+      "slug": "lcd-16x2-i2c",
+      "category": "modules-displays",
+      "name_en": "LCD 16×2 + I2C",
+      "name_ar": "شاشة LCD 16×2 مع وحدة I2C",
+      "price_cents": 15000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-004",
+      "slug": "cp2102-usb-to-ttl-uart-converter",
+      "category": "modules-displays",
+      "name_en": "CP2102 USB to TTL UART Converter",
+      "name_ar": "محول CP2102 من USB إلى TTL UART",
+      "price_cents": 30000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-005",
+      "slug": "hc-06-bluetooth-module",
+      "category": "modules-displays",
+      "name_en": "HC-06 Bluetooth Module",
+      "name_ar": "وحدة بلوتوث HC-06",
+      "price_cents": 20000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-006",
+      "slug": "ds1307-rtc-module",
+      "category": "modules-displays",
+      "name_en": "DS1307 RTC Module",
+      "name_ar": "وحدة ساعة حقيقية DS1307",
+      "price_cents": 6000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MD-007",
+      "slug": "dc-input-voltage-module-to-breadboard",
+      "category": "modules-displays",
+      "name_en": "DC Input Voltage Module to Breadboard",
+      "name_ar": "وحدة تغذية للـ Breadboard",
+      "price_cents": 3000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MA-001",
+      "slug": "horizontal-submersible-water-pump-5v",
+      "category": "motors-actuators",
+      "name_en": "Horizontal Submersible Water Pump 5V",
+      "name_ar": "مضخة مياه غاطسة أفقية 5V",
+      "price_cents": 5000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MA-002",
+      "slug": "sg90-micro-servo-with-horns-holders",
+      "category": "motors-actuators",
+      "name_en": "SG90 Micro Servo (with horns/holders)",
+      "name_ar": "محرك سيرفو SG90 (مع الملحقات)",
+      "price_cents": 10000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-MA-003",
+      "slug": "pvc-tube-6x8mm-per-meter",
+      "category": "motors-actuators",
+      "name_en": "PVC Tube 6×8mm (per meter)",
+      "name_ar": "خرطوم PVC مقاس 6×8mm (للمتر)",
+      "price_cents": 4000,
+      "unit": "meter",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PS-001",
+      "slug": "5v-adapter",
+      "category": "power-supply",
+      "name_en": "5V Adapter",
+      "name_ar": "محول كهرباء 5V",
+      "price_cents": 10000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PS-002",
+      "slug": "cr2032-coin-cell",
+      "category": "power-supply",
+      "name_en": "CR2032 Coin Cell",
+      "name_ar": "بطارية زر CR2032",
+      "price_cents": 2000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PA-001",
+      "slug": "breadboard-830-point",
+      "category": "prototyping-assembly",
+      "name_en": "Breadboard 830 Point",
+      "name_ar": "بريد بورد 830 نقطة",
+      "price_cents": 4000,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PA-002",
+      "slug": "ic-socket-40-pin",
+      "category": "prototyping-assembly",
+      "name_en": "IC Socket 40 Pin",
+      "name_ar": "قاعدة دائرة متكاملة 40 طرف",
+      "price_cents": 500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PA-003",
+      "slug": "crystal-8-000mhz",
+      "category": "prototyping-assembly",
+      "name_en": "Crystal 8.000MHz",
+      "name_ar": "كريستال 8.000MHz",
+      "price_cents": 500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PA-004",
+      "slug": "vero-board-fr-4-6x8cm",
+      "category": "prototyping-assembly",
+      "name_en": "Vero Board FR-4 (6×8cm)",
+      "name_ar": "لوحة فيرو FR-4 (6×8 سم)",
+      "price_cents": 1500,
+      "unit": "piece",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PA-005",
+      "slug": "silicone-wire-awg-22-per-meter",
+      "category": "prototyping-assembly",
+      "name_en": "Silicone Wire AWG-22 (per meter)",
+      "name_ar": "سلك سيليكون AWG-22 (للمتر)",
+      "price_cents": 5000,
+      "unit": "meter",
+      "pack_size": null
+    },
+    {
+      "sku": "ENX-PA-006",
+      "slug": "nylon-standoff-12mm-10-pieces",
+      "category": "prototyping-assembly",
+      "name_en": "Nylon Standoff 12mm (10 Pieces)",
+      "name_ar": "قواعد نايلون 12mm (10 قطع)",
+      "price_cents": 1500,
+      "unit": "pack",
+      "pack_size": 10
+    },
+    {
+      "sku": "ENX-PA-007",
+      "slug": "m3-screw-nut-10-pieces",
+      "category": "prototyping-assembly",
+      "name_en": "M3 Screw + Nut (10 Pieces)",
+      "name_ar": "مسمار M3 مع صامولة (10 قطع)",
+      "price_cents": null,
+      "unit": "pack",
+      "pack_size": 10
+    },
+    {
+      "sku": "ENX-CM-001",
+      "slug": "ph-buffer-ph-calibration-solution",
+      "category": "calibration-materials",
+      "name_en": "PH Buffer / PH Calibration Solution",
+      "name_ar": "محلول معايرة PH",
+      "price_cents": 1000,
+      "unit": "piece",
+      "pack_size": null
+    }
+  ]
+}

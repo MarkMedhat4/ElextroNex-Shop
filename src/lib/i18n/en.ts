@@ -1,0 +1,62 @@
+const en = {
+  brand: { name: "ElectroNex", slogan: "Your Electronics Projects Start Here!", signature: "by Eng. Mark Medhat", powered: "Powered by Eng:MarkMedhat" },
+  nav: { home: "Home", products: "Products", categories: "Products Categories", about: "About Us", cart: "Shopping Cart", favorites: "Favorites", account: "Account", kit: "Build Your Kit", buySell: "Buy & Sell", contact: "Contact Us", menu: "Menu", close: "Close", search: "Search components, SKU, category…", language: "العربية" },
+  common: { shopNow: "Shop Now", explore: "Explore Products", viewAll: "View all", addToCart: "Add to cart", added: "Added", outOfStock: "Out of stock", inStock: "In stock", available: "Available", sku: "SKU", price: "Price", qty: "Quantity", total: "Total", subtotal: "Subtotal", delivery: "Delivery", discount: "Discount", free: "Free", remove: "Remove", save: "Save", cancel: "Cancel", submit: "Submit", loading: "Loading…", error: "Something went wrong. Please try again.", required: "This field is required", egp: "EGP", back: "Back", next: "Next", noResults: "No products match your search.", perUnit: "per", sort: "Sort", filter: "Filter", category: "Category", all: "All", page: "Page", of: "of", previous: "Previous", priceTbc: "Price to be confirmed", status: "Status", date: "Date", details: "Details", download: "Download", whatsapp: "Chat on WhatsApp", signIn: "Sign in", signUp: "Create account", signOut: "Sign out", email: "Email", password: "Password", fullName: "Full name", phone: "Phone", confirm: "Confirm" },
+  units: { piece: "piece", pack: "pack", wire: "wire", meter: "meter", set: "set" },
+  sort: { newest: "Newest", priceAsc: "Price: low to high", priceDesc: "Price: high to low", nameAsc: "Name: A–Z" },
+  home: {
+    eyebrow: "Electronics for engineering students",
+    heroTitle: "Your Electronics Projects Start Here!",
+    heroText: "Components, development boards, sensors and modules for university and graduation projects — organised, fairly priced and delivered across Egypt.",
+    featured: "Featured Products", newArrivals: "New Arrivals", bestSellers: "Best Sellers", categories: "Shop by Category",
+    emptyCatalog: "Products are being added. Check back soon.",
+    whyTitle: "Why choose ElectroNex?",
+    why: [
+      { t: "Everything for your project", d: "Essential components, boards, sensors and modules in one place." },
+      { t: "Student-friendly pricing", d: "Fair prices and dedicated discounts for student groups." },
+      { t: "Order preparation for teams", d: "Send your component list and we prepare your order." },
+      { t: "Follow-up until delivery", d: "We stay in touch from order placement to receiving your parcel." },
+    ],
+    kitTitle: "Build your own kit", kitText: "Pick the exact components and quantities your project needs, then add the whole kit to your cart.", kitCta: "Start building",
+    contactTitle: "Contact us", contactText: "Send us your project's component list on WhatsApp and we will confirm your order quickly.",
+  },
+  products: { title: "Products", results: "results", filters: "Filters", inStockOnly: "In stock only", priceRange: "Price (EGP)", min: "Min", max: "Max", apply: "Apply", clear: "Clear", related: "Related products", specs: "Specifications", description: "Description", noDescription: "Details for this product will be added soon.", addFavorite: "Add to favorites", removeFavorite: "Remove from favorites", suggestions: "Suggestions", notFound: "Product not found" },
+  categoriesPage: { title: "Products Categories", subtitle: "Browse the catalog by category.", items: "items" },
+  cart: { title: "Shopping Cart", empty: "Your cart is empty.", emptyCta: "Continue shopping", continue: "Continue shopping", checkout: "Proceed to checkout", deliveryNote: "Delivery is calculated at checkout based on your governorate.", changed: "Some items changed since you added them. Totals below are up to date.", unavailable: "Unavailable" },
+  kit: { title: "Build Your Own Kit", subtitle: "Choose components and quantities, then add the complete kit to your cart.", search: "Search components to add", selected: "Your kit", empty: "No components selected yet.", addKit: "Add entire kit to cart", clear: "Clear kit", add: "Add" },
+  favorites: { title: "Favorites", empty: "You have no favorite products yet.", loginHint: "Favorites are saved on this device. Sign in to sync them with your account." },
+  account: {
+    title: "My Account", login: "Sign in to your account", register: "Create your account", noAccount: "New to ElectroNex?", haveAccount: "Already have an account?",
+    forgot: "Forgot your password?", profile: "Profile", addresses: "Saved addresses", orders: "Order history", logout: "Sign out", saved: "Saved",
+    orderNo: "Order", noOrders: "You have no orders yet.", checkEmail: "Check your email to confirm your account, then sign in.", invalid: "Incorrect email or password.", tooMany: "Too many attempts. Please wait a few minutes.",
+    addAddress: "Add address", defaultAddress: "Default", label: "Label",
+  },
+  checkout: {
+    title: "Checkout", billing: "Billing details", firstName: "First name", lastName: "Last name", company: "Company name (optional)", country: "Country / Region", street: "Street address", apartment: "Apartment, suite, unit, etc. (optional)", city: "Town / City", state: "Governorate", phone: "Phone", email: "Email address", notes: "Order notes (optional)", notesPh: "Notes about your order, e.g. special delivery notes.",
+    deliveryMethod: "Delivery method", aramex: "Aramex checkpoint delivery", paymentMethod: "Payment method", instapay: "InstaPay", orangeCash: "Orange Cash",
+    review: "Review your order", confirm: "Confirm order", placing: "Placing order…", summary: "Order summary", shippingNoticeTitle: "Shipping notice", loginRequired: "Please sign in to place your order.", priceChanged: "Prices or stock changed. Please review your cart.",
+    asksAswan: "Aswan: free Aramex checkpoint delivery.",
+  },
+  payment: {
+    title: "Complete your payment", placed: "Your order has been placed", instructions: "Send the exact total using the method you selected, then upload a screenshot of the transfer.", recipient: "Recipient", number: "Number", amount: "Amount to send",
+    upload: "Upload payment screenshot", uploadHint: "PNG, JPG or WebP, up to 5 MB.", uploaded: "Screenshot received. We will verify your payment shortly.", pending: "Awaiting verification", approvedMsg: "Payment confirmed. Thank you!", rejectedMsg: "Payment was rejected", reason: "Reason", reupload: "Upload a new screenshot",
+    statuses: { unpaid: "Unpaid", pending_verification: "Pending verification", paid: "Paid", rejected: "Rejected", refunded: "Refunded" },
+  },
+  orders: {
+    detail: "Order details", statuses: { pending: "Pending", confirmed: "Confirmed", processing: "Processing", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled" },
+    invoice: "Download invoice (PDF)", tracking: "Tracking number", extraShipping: "Additional shipping charge", acceptExtra: "Accept charge", declineExtra: "Decline", extraNote: "Your order needs an additional shipping cost. Please confirm.",
+    placedOn: "Placed on", items: "Items", shipTo: "Ship to",
+  },
+  buySell: {
+    title: "Buy & Sell", subtitle: "Can't find a component, or have electronics to sell? Tell us.", buyTab: "Buy request", sellTab: "Sell request",
+    productName: "Product / component name", quantity: "Quantity", description: "Description", contact: "Contact details (phone or email)", university: "University / faculty (optional)", image: "Image (optional)", images: "Product images", askingPrice: "Asking price (EGP)",
+    success: "Thank you! We received your request and will contact you.", sendBuy: "Send buy request", sendSell: "Send sell request",
+  },
+  about: { title: "About ElectroNex", p1: "ElectroNex is an electronics components store built for engineering students and makers in Egypt, with a special focus on universities across Upper Egypt.", p2: "Send us the component list of your project and we prepare it for you in an organised package at competitive prices — from single resistors to development boards, sensors and modules.", founder: "Founded and managed by Eng. Mark Medhat", values: ["Reliable supply of essential components", "Student-friendly prices and group discounts", "Clear communication from order to delivery"] },
+  contact: { title: "Contact us", whatsapp: "WhatsApp", facebook: "Facebook", hours: "Reach us any time on WhatsApp or Facebook." },
+  footer: { quickLinks: "Quick links", contactInfo: "Contact information", language: "Language", rights: "All rights reserved." },
+  shippingNotice: "عميلنا العزيز\nنتشرف بطلبكم من ElectroNex ونشكركم على ثقتكم بنا.\nنود إفادتكم بأن بعض الطلبات ذات الوزن الثقيل أو الحجم الكبير قد تستوجب تكلفة شحن إضافية. سيتم إبلاغكم بهذه التكلفة الإضافية (إن وجدت) قبل الشحن وتأكيدها. ونؤكد لكم حرصنا الدائم على تقديم أفضل خدمة بأعلى جودة وبأقل تكلفة ممكنة.\nشاكرين تفهمكم وتعاونكم.",
+  notFound: { title: "Page not found", text: "The page you are looking for does not exist.", home: "Back to home" },
+};
+export type Dictionary = typeof en;
+export default en;

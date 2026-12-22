@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* ElectroNex Master Style — tokens derived from the official logo */
+:root {
+  --background: #ffffff;
+  --foreground: #0b1b3a;
+  --navy: #0b2a5b;
+  --navy-700: #12397a;
+  --sky: #5ba4e6;
+  --sky-100: #e8f2fc;
+  --sky-50: #f4f9fe;
+  --logo-canvas: #fcf8f5; /* background of the official logo file, so the unmodified logo sits seamlessly */
+  --accent: #f5b83d;
+  --accent-700: #8a5d00;
+  --muted: #f4f7fb;
+  --muted-foreground: #4b5b75;
+  --border: #dbe4f0;
+  --success: #0e7a4f;
+  --danger: #b42318;
+  --warning: #9a6700;
+  --radius: 12px;
+  --shadow-sm: 0 1px 2px rgb(11 42 91 / 0.06), 0 1px 3px rgb(11 42 91 / 0.06);
+  --shadow-md: 0 6px 18px rgb(11 42 91 / 0.1);
+  --font-latin: "Inter", system-ui, sans-serif;
+  --font-arabic: "Cairo", "Inter", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-700: var(--navy-700);
+  --color-sky: var(--sky);
+  --color-sky-100: var(--sky-100);
+  --color-sky-50: var(--sky-50);
+  --color-logo: var(--logo-canvas);
+  --color-accent: var(--accent);
+  --color-accent-700: var(--accent-700);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --radius-card: var(--radius);
+  --shadow-card: var(--shadow-sm);
+  --shadow-pop: var(--shadow-md);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-latin);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+html[lang="ar"] body { font-family: var(--font-arabic); line-height: 1.8; font-size: 1.0625rem; }
+html[lang="ar"] * { letter-spacing: 0 !important; }
+
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+/* Page rhythm primitives (single source of truth for spacing) */
+.section { padding-block: 4rem; }
+@media (min-width: 768px) { .section { padding-block: 6rem; } }
+.container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1rem; }
+@media (min-width: 640px) { .container-x { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .container-x { padding-inline: 2rem; } }
+
+.circuit-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(91 164 230 / 0.25) 1px, transparent 0),
+    linear-gradient(180deg, var(--sky-50), #fff);
+  background-size: 24px 24px, 100% 100%;
+}

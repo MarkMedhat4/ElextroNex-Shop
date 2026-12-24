@@ -38,7 +38,7 @@ cp .env.example .env.local   # fill the values (see §5)
 
 ## 6. Database setup (Supabase)
 1. Create a Supabase project.
-2. SQL Editor → run in order: `supabase/migrations/0001_schema.sql`, `0002_rls.sql`, `0003_functions.sql`, `0004_storage.sql` (or `supabase db push` with the CLI).
+2. SQL Editor → run in order: `supabase/migrations/0001_schema.sql`, `0002_rls.sql`, `0003_functions.sql`, `0004_storage.sql`, `0005_image_import.sql` (or `supabase db push` with the CLI).
 3. Run `supabase/seed.sql` — loads the **77 approved products** and 10 categories exactly as approved (prices unchanged). Products without an approved price stay **draft**.
 4. Buckets created: `product-images` (public), `payment-proofs` and `request-uploads` (private, signed URLs only).
 
@@ -68,6 +68,8 @@ PGHOST=... PGUSER=postgres npm run test:db          # needs a THROWAWAY Postgres
 ```
 
 ## 11. Image import
+Use the admin importer (**Admin → Images**): see [`docs/IMAGE-MIGRATION.md`](docs/IMAGE-MIGRATION.md). The command-line importer below still works, but it uploads without review.
+
 ```bash
 npm run import:images -- --dir ./images --dry-run        # preview only, no network
 npm run import:images -- --dir ./images --concurrency 4  # real import (service role env needed)

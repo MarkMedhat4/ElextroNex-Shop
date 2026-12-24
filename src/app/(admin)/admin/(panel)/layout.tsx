@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BarChart3, ClipboardList, FolderTree, Inbox, Package, Settings, ShoppingBag, Users, ScrollText } from "lucide-react";
+import { BarChart3, ClipboardList, FolderTree, Inbox, Package, Settings, ShoppingBag, Users, ScrollText, Images } from "lucide-react";
 import { requireAdmin } from "@/lib/auth";
 import { adminLogout } from "@/app/actions/admin-auth";
 import { Button } from "@/components/ui/button";
 
 const nav = [
   { href: "/admin", label: "Overview", icon: BarChart3 }, { href: "/admin/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/admin/products", label: "Products", icon: Package }, { href: "/admin/categories", label: "Categories", icon: FolderTree },
+  { href: "/admin/products", label: "Products", icon: Package }, { href: "/admin/images", label: "Images", icon: Images }, { href: "/admin/categories", label: "Categories", icon: FolderTree },
   { href: "/admin/customers", label: "Customers", icon: Users }, { href: "/admin/requests", label: "Buy & Sell", icon: Inbox },
   { href: "/admin/settings", label: "Settings", icon: Settings }, { href: "/admin/audit", label: "Audit logs", icon: ScrollText },
 ];

@@ -16,7 +16,7 @@
 | Customer could read admin notes on own orders and requests (V1) | fixed by migration 0006 (**not yet applied**) |
 | Trigger functions callable over REST; unpinned `search_path` | fixed by migration 0010 (**not yet applied**) |
 | Cross-customer access to a request or its files; fake PDF; staff escalation | refused in browser tests on an emulated backend |
-| `npm audit --omit=dev` | 0 vulnerabilities |
+| `npm audit` (including development tools) | 0 vulnerabilities after `npm audit fix` |
 | Supabase security advisor (live, read only) | also reports: leaked-password protection off; `pg_trgm` in the public schema (accepted); `rls_auto_enable` executable by anon (not created by this code, review it) |
 
 ## Remaining risks

@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AdminTitle, card } from "@/components/admin/ui";
 import { formatEgp } from "@/lib/money";
+import { getNotes } from "@/lib/internal-notes";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea, Select } from "@/components/ui/fields";
 import { proposeExtraShipping, reviewPayment, updateOrder } from "@/app/actions/admin";
@@ -13,7 +14,7 @@ import { proposeExtraShipping, reviewPayment, updateOrder } from "@/app/actions/
 const STATUS = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
 
 export default async function AdminOrder({ params }: PageProps<"/admin/orders/[id]">) {
-  await requireAdmin();
+  await requireAdmin("orders");
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const db = createAdminClient();
@@ -24,6 +25,7 @@ export default async function AdminOrder({ params }: PageProps<"/admin/orders/[i
     db.from("payments").select("status,rejection_reason").eq("order_id", id).maybeSingle(),
   ]);
   if (!o) notFound();
+  const note = (await getNotes(db, "orders", [id])).get(id) ?? o.admin_notes ?? "";
   // Short-lived (5 min) signed URLs for private payment evidence; only generated after admin authorization above.
   const signed = await Promise.all((proofs ?? []).map(async (p) => ({ ...p, url: (await db.storage.from("payment-proofs").createSignedUrl(p.storage_path, 300)).data?.signedUrl ?? null })));
   return (
@@ -42,7 +44,7 @@ export default async function AdminOrder({ params }: PageProps<"/admin/orders/[i
             <h2 className="mb-3 font-bold text-navy">Items</h2>
             <ul className="divide-y divide-border text-sm">{(items ?? []).map((i) => <li key={i.id} className="flex justify-between py-2"><span>{i.name_en} <span className="text-xs text-muted-foreground" dir="ltr">({i.sku}) × {i.quantity} @ {formatEgp(i.unit_price_cents)}</span></span><b>{formatEgp(i.line_total_cents)}</b></li>)}</ul>
             <dl className="mt-3 space-y-1 border-t border-border pt-3 text-sm">
-              <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatEgp(o.subtotal_cents)}</dd></div><div className="flex justify-between"><dt>Delivery</dt><dd>{formatEgp(o.shipping_cents)}</dd></div>
+              <div className="flex justify-between"><dt>Subtotal</dt><dd>{formatEgp(o.subtotal_cents)}</dd></div>{o.discount_cents > 0 && <div className="flex justify-between"><dt>Discount</dt><dd>−{formatEgp(o.discount_cents)}</dd></div>}<div className="flex justify-between"><dt>Delivery</dt><dd>{formatEgp(o.shipping_cents)}</dd></div>
               {o.extra_shipping_status !== "none" && <div className="flex justify-between"><dt>Extra shipping ({o.extra_shipping_status})</dt><dd>{formatEgp(o.extra_shipping_cents)}</dd></div>}
               <div className="flex justify-between text-base font-bold text-navy"><dt>Total</dt><dd>{formatEgp(o.total_cents)}</dd></div>
             </dl>
@@ -72,7 +74,7 @@ export default async function AdminOrder({ params }: PageProps<"/admin/orders/[i
             <form action={updateOrder} className="flex flex-col gap-3"><input type="hidden" name="id" value={o.id} />
               <Select name="status" defaultValue={o.status}>{STATUS.map((s) => <option key={s}>{s}</option>)}</Select>
               <Input name="tracking" defaultValue={o.tracking_number ?? ""} placeholder="Aramex tracking number" maxLength={80} dir="ltr" />
-              <Textarea name="notes" defaultValue={o.admin_notes ?? ""} placeholder="Internal notes (never shown to customer)" maxLength={2000} />
+              <Textarea name="notes" defaultValue={note} placeholder="Internal notes (never shown to customer)" maxLength={2000} />
               <Button>Save</Button>
               <p className="text-xs text-muted-foreground">Cancelling restores tracked stock.</p>
             </form>

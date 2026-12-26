@@ -8,7 +8,7 @@ import { ProductImages } from "@/components/admin/product-images";
 import { formatEgp } from "@/lib/money";
 
 export default async function EditProduct({ params }: PageProps<"/admin/products/[id]">) {
-  await requireAdmin();
+  await requireAdmin("catalog");
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const db = createAdminClient();

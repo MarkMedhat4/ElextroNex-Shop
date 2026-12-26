@@ -1,99 +1,154 @@
-# ElectroNex — Version 1.0
-**YOUR PROJECT • OUR SUPPLY** · Electronics components e-commerce for students and engineers in Egypt.
-Bilingual (English LTR / Arabic RTL) · Next.js 16 · React 19 · TypeScript (strict) · Tailwind v4 · Supabase · Vercel.
+# ElectroNex — Version 2
+**ElectroNex — Your Electronics Projects Start Here!** · *Your Project • Our Supply*
 
-> Founder: Eng. Mark Medhat · Powered by Eng:MarkMedhat · WhatsApp +201097290636 · https://www.facebook.com/share/1Hn4EXp5Qg/
+> Founder: Eng. Mark Medhat · WhatsApp +201097290636 · https://www.facebook.com/share/1Hn4EXp5Qg/ · Powered by Eng:MarkMedhat
 
-## 1. Overview
-Storefront (catalog, search, cart, favorites, Build-Your-Own-Kit, checkout, accounts, invoices, Buy & Sell) plus a hidden `/admin` panel (products, categories, orders, payments, customers, requests, settings, audit log). Money is stored as integer piastres; prices and stock are always computed on the server.
+> **Before you use V2 on your store:** run database migrations `0005`–`0010` (section 24). Without them the new features show a "migration needed" notice or a built-in fallback.
 
-## 2. Status — read this first (honest verification report)
-| Area | Status |
+## 1. Project overview
+A bilingual (English LTR / Arabic RTL) electronics e-commerce and engineering-services platform: storefront, customer accounts and a hidden admin dashboard at `/admin`. Money is stored as integer piastres; prices, discounts, shipping and stock are computed in the database, never by the browser.
+
+## 2. Business description
+ElectroNex supplies electronic components, boards, kits and engineering support to students and engineers in Egypt, with a focus on Aswan and Upper Egypt.
+
+## 3. Features
+**Customers:** home, catalog with categories and sub-categories, search, filters, sorting, product page, favorites, cart, Build-Your-Own-Kit, checkout with discount codes, InstaPay / Orange Cash with payment screenshot, order history, PDF invoice (EN/AR), Buy & Sell, group orders, **Our Services** (5 services), service requests with attachments and budget, quotations (accept / reject), request tracking, profile and addresses, FAQ, privacy, terms, contact.
+
+**Admin:** dashboard and analytics, products, categories, inventory with stock history and low-stock list, orders and payment verification, coupons, customers, Buy & Sell requests, service requests and quotations, services, image importer, team roles, website content and shipping settings, audit log, CSV export.
+
+**Not included:** online card payment gateway, automatic WhatsApp or email notifications for orders and requests, bulk product import from CSV, enforced multi-factor sign-in in the app.
+
+## 4. Technology stack
+Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4 · Supabase (PostgreSQL, Auth, Storage) · Zod · react-pdf · Vitest · Playwright · Vercel.
+
+## 5. Architecture
+Server components read data; server actions and route handlers validate (Zod), authorize, then write. Customer reads go through Row Level Security; privileged writes use the service-role key on the server only. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## 6. Folder structure
+```
+src/
+  app/(store)/[lang]/   storefront pages (en, ar)
+  app/(admin)/admin/    admin login and dashboard (English)
+  app/actions/          server actions
+  app/api/              uploads, invoice, import, export, search
+  components/           ui, layout, shop, services, account, admin
+  lib/                  auth, roles, money, security, i18n, shop, services, import, pdf, supabase
+supabase/migrations/    0001–0010 SQL, apply in order
+supabase/tests/         database tests (throwaway Postgres only)
+supabase/seed.sql       approved catalog
+scripts/                admin creator, catalog builder, command-line image importer
+tests/                  unit and browser tests
+data/                   approved catalog source
+assets/                 Arabic font for PDF invoices
+docs/                   detailed documentation
+```
+
+## 7–8. Database architecture, tables and relationships
+PostgreSQL with RLS on every table. Main groups: identity (`profiles`, `admin_users`, `customer_addresses`), catalog (`categories`, `products`, `product_images`, `product_price_history`, `stock_movements`, `import_batches`, `import_items`), sales (`orders`, `order_items`, `payments`, `payment_proofs`, `coupons`, `coupon_redemptions`, `shipping_settings`), services (`services`, `service_statuses`, `service_requests`, `service_attachments`, `quotations`, `service_request_events`), other (`buy_requests`, `sell_requests`, `favorites`, `internal_notes`, `site_settings`, `audit_logs`, `rate_limits`). Full column and relationship notes: [docs/DATABASE.md](docs/DATABASE.md).
+
+## 9. Supabase setup
+1. Create a project (or use the existing one, after a backup).
+2. SQL Editor: run `supabase/migrations/` files in number order, then `supabase/seed.sql` on a **new** project only.
+3. Auth → URL configuration: set the Site URL and redirect URLs.
+4. Auth → enable leaked-password protection.
+Buckets: `product-images` (public); `payment-proofs`, `request-uploads`, `service-attachments` (private, short-lived signed URLs).
+
+## 10. Authentication and authorization
+Customers use Supabase email/password. Admins sign in at `/admin/login` with a username mapped to a private email; membership and role (`owner`, `manager`, `staff`) are checked on the server for every page, action and API route. Details: [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md).
+
+## 11. Environment variables
+| Name | Meaning |
 |---|---|
-| TypeScript, ESLint, production build | Executed, pass |
-| 23 unit tests (money, Zod schemas, i18n key parity, catalog, PDF render, importer core, password policy) | Executed, pass |
-| 19 Playwright E2E tests (EN/AR, mobile, search, cart, server-priced totals, favorites, kit, admin gate) | Executed, pass — **against a mock Supabase REST API**, not a real project |
-| SQL tests: schema, RLS, `create_order` / `cancel_order` RPCs, stock, price snapshots | Executed on a real local Postgres 16 with stubbed Supabase roles/auth/storage, pass |
-| Arabic + English PDF invoices | Rendered and inspected |
-| Real Supabase Auth, Storage, signed URLs | **Not tested** (no project available) |
-| Real order → payment proof upload → admin approval through the UI | **Not tested end to end**; code is type-checked/linted/built; SQL layer tested |
-| Bulk image import against real Drive + Supabase | **Not run**; tested only on synthetic fixtures with `--dry-run` |
-| Vercel deployment, custom domain | **Not done** |
-| WhatsApp order notification automation | **Not implemented** (WhatsApp contact links only) |
-| Admin bulk product CSV import page | **Not implemented** (use `import:images` and the admin product form) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | publishable key |
+| `SUPABASE_SERVICE_ROLE_KEY` | secret key, server only |
+| `NEXT_PUBLIC_SITE_URL` | public address (sitemap, links) |
+| `ADMIN_USERNAME` | name typed on the admin login page |
+| `ADMIN_LOGIN_EMAIL` | private email of the owner's auth account |
 
-Run the checklist in `docs/DEPLOYMENT.md` ("First-launch smoke test") on your real project before going live.
+Copy `.env.example` to `.env.local`. Never commit real values.
 
-## 3. Requirements
-Node.js 22+, npm 10+, a Supabase project, (optional) Vercel + GitHub, `psql`/Postgres 16 for DB tests, Chromium for E2E.
+## 12. Installation requirements
+Node.js 22+, npm 10+, a Supabase project. Database tests also need PostgreSQL 16; browser tests need Chromium.
 
-## 4. Install
+## 13. Local development setup
 ```bash
 npm install
-cp .env.example .env.local   # fill the values (see §5)
+cp .env.example .env.local   # then fill the values
+npm run admin:create         # creates or updates the owner; password typed at a hidden prompt
 ```
 
-## 5. Environment variables (`.env.example` lists names only)
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server only), `NEXT_PUBLIC_SITE_URL`, `ADMIN_USERNAME`, `ADMIN_LOGIN_EMAIL`. Never commit `.env*`.
-
-## 6. Database setup (Supabase)
-1. Create a Supabase project.
-2. SQL Editor → run in order: `supabase/migrations/0001_schema.sql`, `0002_rls.sql`, `0003_functions.sql`, `0004_storage.sql`, `0005_image_import.sql` (or `supabase db push` with the CLI).
-3. Run `supabase/seed.sql` — loads the **77 approved products** and 10 categories exactly as approved (prices unchanged). Products without an approved price stay **draft**.
-4. Buckets created: `product-images` (public), `payment-proofs` and `request-uploads` (private, signed URLs only).
-
-## 7. Create the admin account (no password in the repo)
+## 14. Running locally
 ```bash
-export NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... ADMIN_LOGIN_EMAIL=you@private-mail.com
-npm run admin:create      # prompts for the password (hidden), min 12 chars, mixed
-```
-Sign in at `/admin/login` with username `ENG:MARKMEDHAT`. Enable MFA in Supabase and use a unique password. `/admin` is not linked anywhere public, is `noindex`, and is guarded on the server.
-
-## 8. Run locally
-```bash
-npm run dev      # http://localhost:3000  (redirects to /en or /ar)
+npm run dev      # http://localhost:3000
 ```
 
-## 9. Build & start
+## 15. Build and testing
 ```bash
 npm run build && npm start
-```
-
-## 10. Tests
-```bash
 npm run typecheck && npm run lint
-npm test                          # unit
-PW_CHROMIUM_PATH=/path/to/chrome npm run test:e2e   # optional var; otherwise Playwright's own browser (npx playwright install chromium)
-PGHOST=... PGUSER=postgres npm run test:db          # needs a THROWAWAY Postgres; never point at production
+npm test                                   # unit
+npx playwright install chromium && npm run test:e2e   # browser tests against a mock API
+PGHOST=localhost PGUSER=postgres npm run test:db      # THROWAWAY database only (it drops enx_test)
 ```
+Results of the last run: [docs/TESTING.md](docs/TESTING.md).
 
-## 11. Image import
-Use the admin importer (**Admin → Images**): see [`docs/IMAGE-MIGRATION.md`](docs/IMAGE-MIGRATION.md). The command-line importer below still works, but it uploads without review.
+## 16. Adding new features
+Add a migration with the next number (idempotent, with RLS), a Zod schema, a server action that calls `requireAdmin(capability)` or checks the signed-in user, translations in **both** `src/lib/i18n/en.ts` and `ar.ts`, then tests. See [docs/DEVELOPMENT-WORKFLOW.md](docs/DEVELOPMENT-WORKFLOW.md).
 
-```bash
-npm run import:images -- --dir ./images --dry-run        # preview only, no network
-npm run import:images -- --dir ./images --concurrency 4  # real import (service role env needed)
-npm run import:images -- --dir ./images --retry-failed   # resume / retry
-```
-Supported names: `product_NNN_Name.ext` and `Product_NNN_Name/Name_NN.ext`. Originals are never changed. Unknown products are created as **draft, no price, needs_review**; duplicates are detected by SHA-256. Output in `import-logs/<time>/`: `import.jsonl, failed.csv, review.csv, duplicates.csv, summary.json, proposed-prices-template.csv`. `data/downloaded_images.csv` is the download manifest (6,800 rows / 2,859 products). **Rights note:** the manifest shows these images were downloaded from ram-e-shop.com. Confirm you have permission to use them before publishing.
+## 17. Products and categories
+Admin → Products / Categories. A product cannot be published without a price. Categories may have one level of sub-categories. See [docs/PRODUCTS.md](docs/PRODUCTS.md).
 
-## 14. Catalog & pricing rules
-Prices come only from the approved list. No invented prices or stock: `track_inventory=false` until you enter stock. A product cannot be `active` without a price (DB check constraint).
+## 18. Images
+Admin → Images: select a folder, review matches and duplicates, approve, upload. Test with 20, then 100 images before the rest. **Confirm you have the right to publish the images** (the old download manifest points to ram-e-shop.com). See [docs/IMAGE-MIGRATION.md](docs/IMAGE-MIGRATION.md).
 
-## 15. Checkout & payments
-Flow: cart → checkout → pick InstaPay or Orange Cash → pay to Eng. Mark Medhat / مهندس مارك مدحت, +201220085313 → upload screenshot → admin approves or rejects with a reason. Payments are never auto-approved. Shipping: 150 EGP via Aramex, free for Aswan, configurable in Admin → Settings; extra charges need customer confirmation.
+## 19. Orders and payments
+Checkout → choose InstaPay or Orange Cash → pay Eng. Mark Medhat / مهندس مارك مدحت on +201220085313 → upload screenshot → owner or manager approves or rejects. Nothing is approved automatically. See [docs/ORDERS-AND-PAYMENTS.md](docs/ORDERS-AND-PAYMENTS.md).
 
-## 16. Invoices
-`GET /api/orders/[id]/invoice` (owner or admin) renders an EN/AR PDF (Cairo font bundled) including the Arabic shipping notice.
+## 20–21. Engineering services, requests and quotations
+Admin → Services edits the five services (only Assembly & Installation shows a starting price, 500 EGP). Admin → Service requests changes status, writes internal notes and sends quotations. See [docs/ENGINEERING-SERVICES.md](docs/ENGINEERING-SERVICES.md).
 
-## 17. Security summary
-RLS deny-by-default, server-side admin authorization, Zod validation, DB-backed rate limiting, origin (CSRF) checks, magic-byte upload sniffing, private buckets + signed URLs, audit log, CSP and security headers, service-role key server-only, server-side prices/stock, transactional order RPC. Details: `docs/SECURITY.md`.
+## 22. GitHub branching
+`main` = production. `version-2` = this release, reviewed on a Vercel Preview. Merge into `main` only after final approval.
 
-## 18. Project layout
-`src/app/(store)/[lang]` storefront · `src/app/(admin)/admin` admin · `src/app/actions` server actions · `src/app/api` route handlers · `src/lib` (i18n, money, auth, security, shop, pdf) · `src/components` · `supabase/` migrations, seed, SQL tests · `scripts/` importer, admin creator, catalog builder · `tests/` unit + E2E · `docs/`.
+## 23. Vercel deployment
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## 19. Deployment
-See `docs/DEPLOYMENT.md` (Vercel, env vars, domain/HTTPS, backups, maintenance).
+## 24. Database migrations
+| File | Adds | On your live project |
+|---|---|---|
+| 0001–0004 | V1 schema, RLS, order functions, storage | already applied |
+| 0005 | image importer | **run** |
+| 0006 | roles, sub-categories, stock history, private notes | **run** (moves existing admin notes, see below) |
+| 0007 | coupons | **run** |
+| 0008 | services, requests, quotations | **run** |
+| 0009 | analytics | **run** |
+| 0010 | security-advisor fixes | **run** |
 
-## 20. Known limitations / next steps
-See §2, plus: Arabic product names/descriptions must be reviewed by a native speaker; CSP uses `'unsafe-inline'` scripts (Next.js inline bootstrap; nonce hardening is future work); WhatsApp order notifications and admin CSV bulk import are future items.
+0006 moves `admin_notes` from orders and Buy & Sell requests into `internal_notes`, because V1 let a customer read notes on their own records. The old V1 admin screen will then show those notes as empty; V2 shows them.
+
+## 25. Backup and recovery
+See [docs/BACKUP-AND-RECOVERY.md](docs/BACKUP-AND-RECOVERY.md). Back up **before** running migrations.
+
+## 26. Security guidelines
+See [docs/SECURITY.md](docs/SECURITY.md).
+
+## 27. Troubleshooting
+| Symptom | Fix |
+|---|---|
+| "needs the database migration" in admin | run the named SQL file |
+| Cannot sign in at `/admin/login` | check `ADMIN_USERNAME`, `ADMIN_LOGIN_EMAIL`, and that the account is in `admin_users` |
+| Upload rejected | images/PDF up to 4 MB; type is checked from file contents |
+| Images do not load | `NEXT_PUBLIC_SUPABASE_URL` must be set **at build time** |
+| Arabic text wrong in PDF | keep the font files in `assets/` |
+
+## 28. Production deployment checklist
+- [ ] Database and storage backup taken
+- [ ] Migrations 0005–0010 applied
+- [ ] Environment variables set in Vercel (Production and Preview)
+- [ ] Admin password strong and not reused; old password treated as exposed (it is in Git history)
+- [ ] Leaked-password protection on; MFA for the owner account
+- [ ] FAQ, privacy and terms text reviewed; Arabic reviewed by a native speaker
+- [ ] Image rights confirmed
+- [ ] Smoke test in docs/DEPLOYMENT.md passed on the Preview
+- [ ] `version-2` merged into `main`

@@ -1,0 +1,142 @@
+[
+ {
+  "slug": "electronic-components-supply",
+  "icon": "boxes",
+  "starting_price_cents": null,
+  "name_en": "Electronic Components Supply",
+  "name_ar": "توريد المكونات الإلكترونية",
+  "summary_en": "Components, boards, sensors, modules and custom kits at competitive prices.",
+  "summary_ar": "مكوّنات ولوحات وحساسات ووحدات ومجموعات مخصّصة بأسعار تنافسية.",
+  "description_en": "We supply electronic components to individuals, students, project teams and businesses. Send us your component list and we will source and pack it for you.",
+  "description_ar": "نوفّر المكوّنات الإلكترونية للأفراد والطلاب وفرق المشاريع والشركات. أرسل لنا قائمة المكوّنات وسنوفّرها ونجهّزها لك.",
+  "features_en": [
+   "Electronic components at competitive prices",
+   "Development boards",
+   "Sensors and modules",
+   "Controllers and integrated circuits",
+   "Custom component kits",
+   "Component sourcing for students, teams and businesses"
+  ],
+  "features_ar": [
+   "مكوّنات إلكترونية بأسعار تنافسية",
+   "لوحات التطوير",
+   "الحساسات والوحدات",
+   "المتحكمات والدوائر المتكاملة",
+   "مجموعات مكوّنات مخصّصة",
+   "توفير المكوّنات للطلاب والفرق والشركات"
+  ],
+  "sort_order": 1
+ },
+ {
+  "slug": "assembly-installation",
+  "icon": "wrench",
+  "starting_price_cents": 50000,
+  "name_en": "Assembly & Installation",
+  "name_ar": "التجميع والتركيب",
+  "summary_en": "Electronic assembly, wiring, installation and testing of your project.",
+  "summary_ar": "تجميع إلكتروني وتوصيل وتركيب واختبار لمشروعك.",
+  "description_en": "We assemble and wire your electronic project, install systems, and connect and test them. The final price depends on the complexity of the work and is confirmed in a quotation before we start.",
+  "description_ar": "نقوم بتجميع وتوصيل مشروعك الإلكتروني وتركيب الأنظمة وتوصيلها واختبارها. يتحدد السعر النهائي حسب درجة تعقيد العمل ويُؤكَّد في عرض سعر قبل البدء.",
+  "features_en": [
+   "Electronic assembly",
+   "Wiring",
+   "System installation",
+   "Project preparation",
+   "Connecting and testing"
+  ],
+  "features_ar": [
+   "التجميع الإلكتروني",
+   "توصيل الأسلاك",
+   "تركيب الأنظمة",
+   "تجهيز المشروعات",
+   "التوصيل والاختبار"
+  ],
+  "sort_order": 2
+ },
+ {
+  "slug": "breadboard-troubleshooting-repair",
+  "icon": "search",
+  "starting_price_cents": null,
+  "name_en": "Breadboard Troubleshooting & Repair",
+  "name_ar": "فحص وإصلاح دوائر لوحة التجارب",
+  "summary_en": "We find wiring mistakes, fix connections and get your circuit working.",
+  "summary_ar": "نكتشف أخطاء التوصيل ونصلح الوصلات حتى تعمل دائرتك.",
+  "description_en": "Is your breadboard circuit not working? We inspect it, locate wiring errors, repair connections, and test and debug it. Attach a photo and your circuit diagram to your request.",
+  "description_ar": "دائرتك على لوحة التجارب لا تعمل؟ نفحصها ونحدد أخطاء التوصيل ونصلح الوصلات ثم نختبرها. أرفق صورة ومخطط الدائرة مع طلبك.",
+  "features_en": [
+   "Circuit inspection",
+   "Wiring error detection",
+   "Troubleshooting",
+   "Connection repair",
+   "Testing and debugging"
+  ],
+  "features_ar": [
+   "فحص الدائرة",
+   "اكتشاف أخطاء التوصيل",
+   "تشخيص الأعطال",
+   "إصلاح الوصلات",
+   "الاختبار وتصحيح الأخطاء"
+  ],
+  "sort_order": 3
+ },
+ {
+  "slug": "graduation-projects-support",
+  "icon": "graduation",
+  "starting_price_cents": null,
+  "name_en": "Graduation Projects & Engineering Support",
+  "name_ar": "دعم مشاريع التخرج والمشاريع الهندسية",
+  "summary_en": "Support from the idea to a working, tested project.",
+  "summary_ar": "دعم من الفكرة حتى مشروع يعمل ومُختبَر.",
+  "description_en": "We support engineering students from choosing an idea through planning, component selection, circuit design, supply, assembly, programming support, integration and testing.",
+  "description_ar": "ندعم طلاب الهندسة من اختيار الفكرة مروراً بالتخطيط واختيار المكوّنات وتصميم الدائرة والتوريد والتجميع ودعم البرمجة والدمج والاختبار.",
+  "features_en": [
+   "Project idea selection",
+   "Planning",
+   "Component selection",
+   "Circuit design",
+   "Component supply",
+   "Assembly and wiring",
+   "Programming support",
+   "Integration",
+   "Testing and operation"
+  ],
+  "features_ar": [
+   "اختيار فكرة المشروع",
+   "التخطيط",
+   "اختيار المكوّنات",
+   "تصميم الدائرة",
+   "توريد المكوّنات",
+   "التجميع والتوصيل",
+   "دعم البرمجة",
+   "دمج الأجزاء",
+   "الاختبار والتشغيل"
+  ],
+  "sort_order": 4
+ },
+ {
+  "slug": "industrial-business-projects",
+  "icon": "factory",
+  "starting_price_cents": null,
+  "name_en": "Industrial & Business Projects",
+  "name_ar": "المشاريع الصناعية ومشاريع الأعمال",
+  "summary_en": "Electronic solutions and component sourcing for businesses.",
+  "summary_ar": "حلول إلكترونية وتوفير مكوّنات للأنشطة التجارية.",
+  "description_en": "We help businesses with electronic solutions, industrial electronics support, custom systems, sourcing and technical implementation. Describe your need and we will come back with a quotation.",
+  "description_ar": "نساعد الأنشطة التجارية بحلول إلكترونية ودعم الإلكترونيات الصناعية وأنظمة مخصّصة وتوفير المكوّنات والتنفيذ الفني. صف احتياجك وسنرسل لك عرض سعر.",
+  "features_en": [
+   "Business electronic solutions",
+   "Industrial electronics support",
+   "Custom systems",
+   "Sourcing",
+   "Technical implementation"
+  ],
+  "features_ar": [
+   "حلول إلكترونية للأعمال",
+   "دعم الإلكترونيات الصناعية",
+   "أنظمة مخصّصة",
+   "توفير المكوّنات",
+   "التنفيذ الفني"
+  ],
+  "sort_order": 5
+ }
+]

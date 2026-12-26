@@ -69,8 +69,8 @@ export default async function ProductsPage({ params, searchParams }: PageProps<"
           <nav aria-label={t.common.category} className="mt-6 rounded-[var(--radius-card)] border border-border bg-white p-3 shadow-card">
             <ul className="flex flex-col">
               <li><Link href={href({ category: undefined, page: 1 })} aria-current={!f.category ? "page" : undefined} className={`block rounded-lg px-3 py-2 text-sm ${!f.category ? "bg-sky-100 font-semibold text-navy" : "hover:bg-sky-50"}`}>{t.common.all}</Link></li>
-              {cats.map((c) => (
-                <li key={c.id}><Link href={href({ category: c.slug, page: 1 })} aria-current={f.category === c.slug ? "page" : undefined} className={`flex justify-between gap-2 rounded-lg px-3 py-2 text-sm ${f.category === c.slug ? "bg-sky-100 font-semibold text-navy" : "hover:bg-sky-50"}`}><span>{lang === "ar" ? c.name_ar : c.name_en}</span><span className="text-muted-foreground">{c.count}</span></Link></li>
+              {cats.flatMap((c) => (c.parent_id ? [] : [c, ...cats.filter((s) => s.parent_id === c.id)])).map((c) => (
+                <li key={c.id} className={c.parent_id ? "ms-4" : undefined}><Link href={href({ category: c.slug, page: 1 })} aria-current={f.category === c.slug ? "page" : undefined} className={`flex justify-between gap-2 rounded-lg px-3 py-2 text-sm ${f.category === c.slug ? "bg-sky-100 font-semibold text-navy" : "hover:bg-sky-50"}`}><span>{lang === "ar" ? c.name_ar : c.name_en}</span><span className="text-muted-foreground">{c.count}</span></Link></li>
               ))}
             </ul>
           </nav>

@@ -46,3 +46,12 @@ export function fieldErrorsOf(err: z.ZodError): Record<string, string> {
   for (const i of err.issues) { const k = String(i.path[0] ?? "_"); if (!out[k]) out[k] = i.message; }
   return out;
 }
+
+export const serviceRequestSchema = z.object({
+  service: z.string().regex(/^[a-z0-9-]+$/).max(80),
+  title: trimmed(3, 160), description: trimmed(10, 4000),
+  budget: z.coerce.number().min(0).max(10_000_000).optional(),
+  contact_phone: phoneSchema, preferred_contact: z.enum(["whatsapp", "phone", "email"]),
+});
+
+export const couponCodeSchema = z.string().trim().toUpperCase().regex(/^[A-Z0-9-]{3,30}$/);

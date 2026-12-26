@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 export const metadata = { title: "Products without images" };
 
 export default async function MissingImages({ searchParams }: PageProps<"/admin/images/missing">) {
-  await requireAdmin();
+  await requireAdmin("catalog");
   const page = Math.max(1, Number((await searchParams).page) || 1);
   const { data, count } = await createAdminClient().from("products").select("id,sku,name_en,status", { count: "exact" }).is("main_image_path", null).order("name_en").range((page - 1) * 50, page * 50 - 1);
   return (

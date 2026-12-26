@@ -10,7 +10,7 @@ const csvCell = (v: unknown) => {
 };
 
 export async function GET(req: Request) {
-  const admin = await getAdminOrNull();
+  const admin = await getAdminOrNull("analytics");
   if (!admin) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   const u = new URL(req.url);
   const STATUS = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];

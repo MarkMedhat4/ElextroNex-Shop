@@ -3,13 +3,14 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { AdminTitle, card } from "@/components/admin/ui";
 import { saveShipping, saveSiteSetting } from "@/app/actions/admin";
 import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/fields";
+import { Field, Input, Textarea } from "@/components/ui/fields";
+import { CONTENT_KEYS } from "@/lib/content";
 import { BUSINESS } from "@/lib/business";
 
 export const metadata = { title: "Settings" };
 
 export default async function AdminSettings() {
-  await requireAdmin();
+  await requireAdmin("settings");
   const db = createAdminClient();
   const [{ data: ship }, { data: site }] = await Promise.all([db.from("shipping_settings").select("*").eq("id", 1).single(), db.from("site_settings").select("key,value")]);
   const sv = (k: string) => String((site ?? []).find((s) => s.key === k)?.value ?? "");
@@ -30,10 +31,22 @@ export default async function AdminSettings() {
           <p className="text-sm text-muted-foreground">InstaPay and Orange Cash → {BUSINESS.payment.recipientEn} / {BUSINESS.payment.recipientAr} — <span dir="ltr">{BUSINESS.payment.number}</span>. Change in <code>src/lib/business.ts</code> and redeploy.</p>
         </section>
         <section className={card}>
-          <h2 className="mb-3 font-bold text-navy">Website</h2>
-          {(["public.announcement_en", "public.announcement_ar"] as const).map((k) => (
-            <form key={k} action={saveSiteSetting} className="mb-3 flex gap-2"><input type="hidden" name="key" value={k} /><Input name="value" defaultValue={sv(k)} placeholder={k.endsWith("en") ? "Announcement (English)" : "Announcement (Arabic)"} dir={k.endsWith("ar") ? "rtl" : "ltr"} /><Button variant="outline">Save</Button></form>
-          ))}
+          <h2 className="mb-3 font-bold text-navy">Website content</h2>
+          <p className="mb-4 text-sm text-muted-foreground">Leave a box empty to use the built-in text. For FAQ, privacy and terms, separate entries with a blank line; the first line of each entry is the question or heading.</p>
+          {CONTENT_KEYS.map((k) => {
+            const ar = k.endsWith("_ar");
+            const short = k.includes("announcement");
+            const label = `${k.replace("public.", "").replace(/_(en|ar)$/, "")} (${ar ? "Arabic" : "English"})`;
+            return (
+              <form key={k} action={saveSiteSetting} className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+                <input type="hidden" name="key" value={k} />
+                <label className="flex-1 text-sm font-medium capitalize">{label}
+                  {short ? <Input name="value" defaultValue={sv(k)} maxLength={300} dir={ar ? "rtl" : "ltr"} /> : <Textarea name="value" defaultValue={sv(k)} maxLength={8000} dir={ar ? "rtl" : "ltr"} />}
+                </label>
+                <Button variant="outline">Save</Button>
+              </form>
+            );
+          })}
         </section>
       </div>
     </>

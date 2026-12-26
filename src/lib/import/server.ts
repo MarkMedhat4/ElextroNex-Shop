@@ -11,7 +11,7 @@ export class ApiError extends Error { constructor(message: string, public status
 /** Admin check + same-origin check + Zod validation for every importer route. */
 export async function adminApi<T>(req: Request, schema: z.ZodType<T> | null, run: (ctx: { db: Db; adminId: string; body: T }) => Promise<unknown>) {
   try {
-    const admin = await getAdminOrNull();
+    const admin = await getAdminOrNull("catalog");
     if (!admin) return Response.json({ error: "Forbidden" }, { status: 403 });
     let body = undefined as T;
     if (req.method !== "GET") {

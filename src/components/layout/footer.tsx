@@ -11,10 +11,15 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
     { href: `/${lang}`, label: t.nav.home },
     { href: `/${lang}/products`, label: t.nav.products },
     { href: `/${lang}/categories`, label: t.nav.categories },
+    { href: `/${lang}/services`, label: t.nav.services },
     { href: `/${lang}/kit`, label: t.nav.kit },
+    { href: `/${lang}/group-orders`, label: t.nav.group },
     { href: `/${lang}/buy-sell`, label: t.nav.buySell },
     { href: `/${lang}/about`, label: t.nav.about },
     { href: `/${lang}/contact`, label: t.nav.contact },
+    { href: `/${lang}/faq`, label: t.nav.faq },
+    { href: `/${lang}/privacy`, label: t.nav.privacy },
+    { href: `/${lang}/terms`, label: t.nav.terms },
   ];
   const other = lang === "ar" ? "en" : "ar";
   return (

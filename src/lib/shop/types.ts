@@ -1,6 +1,6 @@
 export type Unit = "piece" | "pack" | "wire" | "meter" | "set";
 
-export interface Category { id: string; slug: string; name_en: string; name_ar: string; sort_order: number; }
+export interface Category { id: string; slug: string; name_en: string; name_ar: string; sort_order: number; parent_id?: string | null; }
 
 export interface Product {
   id: string; sku: string; slug: string; category_id: string | null;

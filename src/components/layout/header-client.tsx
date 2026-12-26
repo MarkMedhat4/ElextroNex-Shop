@@ -63,7 +63,7 @@ export function HeaderActions({ lang, labels }: { lang: Locale; labels: { cart: 
   const favs = useFavorites();
   return (
     <>
-      <Link href={`/${lang}/favorites`} className={iconBtn} aria-label={`${labels.favorites} (${favs.length})`}><Heart size={22} /><Badge n={favs.length} /></Link>
+      <Link href={`/${lang}/favorites`} className={`${iconBtn} max-sm:hidden`} aria-label={`${labels.favorites} (${favs.length})`}><Heart size={22} /><Badge n={favs.length} /></Link>
       <Link href={`/${lang}/cart`} className={iconBtn} aria-label={`${labels.cart} (${cart.length})`}><ShoppingCart size={22} /><Badge n={cart.length} /></Link>
       <Link href={`/${lang}/account`} className={iconBtn} aria-label={labels.account}><User size={22} /></Link>
       <LanguageSwitch lang={lang} label={labels.switchTo} />
@@ -122,7 +122,7 @@ export function SearchBox({ lang, placeholder, suggestionsLabel, autoFocus }: { 
   );
 }
 
-export function MobileMenu({ lang, links, labels }: { lang: Locale; links: NavLink[]; labels: { menu: string; close: string; search: string; kit: string; buySell: string; contact: string; suggestions: string } }) {
+export function MobileMenu({ lang, links, labels }: { lang: Locale; links: NavLink[]; labels: { menu: string; close: string; search: string; kit: string; buySell: string; contact: string; group: string; faq: string; suggestions: string; favorites: string } }) {
   const path = usePathname();
   // Open state is tied to the path it was opened on, so navigating closes the drawer without an effect.
   const [openAt, setOpenAt] = useState<string | null>(null);
@@ -135,12 +135,15 @@ export function MobileMenu({ lang, links, labels }: { lang: Locale; links: NavLi
     return () => { document.body.style.overflow = ""; document.removeEventListener("keydown", esc); };
   }, [open]);
   const extra = [
+    { href: `/${lang}/favorites`, label: labels.favorites },
     { href: `/${lang}/kit`, label: labels.kit },
     { href: `/${lang}/buy-sell`, label: labels.buySell },
+    { href: `/${lang}/group-orders`, label: labels.group },
+    { href: `/${lang}/faq`, label: labels.faq },
     { href: `/${lang}/contact`, label: labels.contact },
   ];
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button type="button" className={iconBtn} aria-label={labels.menu} aria-expanded={open} onClick={() => setOpen(true)}><Menu size={24} /></button>
       {open && (
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={labels.menu}>

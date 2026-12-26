@@ -1,8 +1,27 @@
-# Security notes
-- **Secrets:** only in environment variables. `.env*` is git-ignored; `.env.example` has names only. The service-role key is used solely in server code (`src/lib/supabase/admin.ts`, scripts) after Zod validation and authorization.
-- **Admin:** username→private login email via env, plus `admin_users` membership checked on the server for every page, action and API route. No password exists in the repository; `npm run admin:create` takes it at a hidden prompt or `ADMIN_PASSWORD` env.
-- **Database:** RLS on all tables; order creation/cancellation and rate limiting via SECURITY DEFINER RPCs granted to `service_role` only. Price snapshots are stored in `order_items`.
-- **Payments:** screenshots go to the private `payment-proofs` bucket; access via signed URLs; status changes only by admin and audited.
-- **Uploads:** size limit, MIME allow-list and magic-byte verification.
-- **Web:** CSP, HSTS, nosniff, frame deny, Referrer-Policy, Permissions-Policy; `/admin` has `X-Robots-Tag: noindex` and is excluded from robots/sitemap. CSV export neutralises formula injection.
-- **Before launch:** rotate any keys shared in chat, enable Supabase MFA for the admin, set a strong unique password, review Supabase Auth email settings, and run the smoke test in DEPLOYMENT.md.
+# Security
+## Controls
+- Secrets only in environment variables; `.env*` is git-ignored; `.env.example` holds placeholders.
+- Server-side authorization with roles on every admin page, action and route.
+- RLS on all tables. Order, coupon, stock and quotation functions are executable by the service role only.
+- Zod validation; database-backed rate limits on login, registration, orders, uploads and requests.
+- Origin checks on upload and import routes; server actions use Next.js origin protection.
+- Uploads: size limit and magic-byte check; private buckets with 5-minute signed URLs.
+- CSP, HSTS, nosniff, frame deny, Referrer-Policy, Permissions-Policy; CSV export neutralises formulas.
+
+## Review report (26 December 2026)
+| Check | Result |
+|---|---|
+| Service-role keys, API keys, private keys in Git history | none found by pattern scan |
+| **Old admin password and admin email in Git history** | **found** in the first commit (`.env.example`). The password has been changed by the owner. Never reuse it. Removing it needs a history rewrite and force push, which was not done |
+| Customer could read admin notes on own orders and requests (V1) | fixed by migration 0006 (**not yet applied**) |
+| Trigger functions callable over REST; unpinned `search_path` | fixed by migration 0010 (**not yet applied**) |
+| Cross-customer access to a request or its files; fake PDF; staff escalation | refused in browser tests on an emulated backend |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+| Supabase security advisor (live, read only) | also reports: leaked-password protection off; `pg_trgm` in the public schema (accepted); `rls_auto_enable` executable by anon (not created by this code, review it) |
+
+## Remaining risks
+- CSP allows inline scripts (Next.js bootstrap).
+- Rate limiting allows requests if the database check fails.
+- Search suggestions and invoice downloads are not rate limited.
+- MFA is not enforced by the application.
+- Uploaded files are not virus scanned; open customer files with care.

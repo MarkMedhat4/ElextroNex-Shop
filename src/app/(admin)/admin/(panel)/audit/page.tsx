@@ -5,7 +5,7 @@ import { AdminTitle, Table } from "@/components/admin/ui";
 export const metadata = { title: "Audit logs" };
 
 export default async function AuditPage() {
-  await requireAdmin();
+  await requireAdmin("audit");
   const { data } = await createAdminClient().from("audit_logs").select("id,action,entity,entity_id,meta,ip,created_at").order("created_at", { ascending: false }).limit(200);
   return (
     <>

@@ -14,7 +14,7 @@ export function ProofUpload({ orderId, t, label }: { orderId: string; t: Diction
     e.preventDefault();
     const file = ref.current?.files?.[0];
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) { setMsg({ kind: "error", text: t.payment.uploadHint }); return; }
+    if (file.size > 4 * 1024 * 1024) { setMsg({ kind: "error", text: t.payment.uploadHint }); return; }
     setBusy(true); setMsg(null);
     const fd = new FormData(); fd.set("file", file);
     try {

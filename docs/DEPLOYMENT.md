@@ -1,16 +1,23 @@
-# Deployment & maintenance
-## Vercel
-1. Push the repo to GitHub, import it in Vercel (framework: Next.js).
-2. Add env vars from `.env.example` (Production + Preview). Set `NEXT_PUBLIC_SITE_URL=https://electronex.com`.
-3. In Supabase run the migrations and seed (README §6) and `npm run admin:create` locally against the production project.
-4. Supabase Auth → URL configuration: Site URL `https://electronex.com`, add redirect URLs.
-## Domain / HTTPS
-Add `electronex.com` and `www` in Vercel → Domains, set the DNS records Vercel shows. HTTPS certificates are automatic; HSTS is sent by the app.
-## First-launch smoke test (not yet run on a real project)
-Register a customer → add to cart → checkout (Aswan = free shipping) → upload a proof → sign in at /admin/login → approve → download the PDF invoice (EN and AR) → verify the proof URL is not public → confirm another customer cannot open the order.
-## Backups
-Enable Supabase daily backups (Pro) or schedule `pg_dump`; periodically export `orders` CSV from Admin → Orders. Storage buckets should be backed up separately.
+# Deployment
+## Preview (this branch)
+Pushing `version-2` builds a Vercel Preview. **The Preview uses the same environment variables you give it: if they point at your live Supabase project, test orders and requests on the Preview are real records.** For safe testing create a second Supabase project and set its values for the Preview environment only.
+
+## Release steps
+1. Back up the database and storage (BACKUP-AND-RECOVERY.md).
+2. Supabase → SQL Editor: run `0005`, `0006`, `0007`, `0008`, `0009`, `0010` in that order. Each is safe to run twice. Stop on the first error.
+3. Supabase → Auth: set Site URL and redirect URLs; enable leaked-password protection.
+4. Vercel: environment variables from `.env.example` for Production and Preview.
+5. Run the smoke test on the Preview.
+6. Merge `version-2` into `main`.
+
+## Smoke test (not yet run against real Supabase)
+Register → add to cart → checkout with a coupon → upload a proof → sign in at `/admin/login` → approve → download EN and AR invoices → send a service request with a PDF → quote it → accept it → check another customer cannot open either record → import 20 images.
+
+## Rollback
+Vercel → Deployments → promote the previous production deployment. The migrations only add objects, so V1 keeps running; the one visible difference is that moved admin notes appear empty in V1.
+
+## Domain
+Add your domain in Vercel → Domains and set the DNS records shown. HTTPS is automatic.
+
 ## Maintenance
-Update dependencies monthly (`npm outdated`), review audit logs weekly, rotate keys on staff changes, re-run `npm run test:all` and `npm run test:db` before each release.
-## Prices
-Fill `import-logs/*/proposed-prices-template.csv` with approved prices, then enter them in Admin → Products and activate. Never publish an unpriced product.
+Monthly `npm outdated` and `npm audit`; weekly audit-log review; rotate keys when staff change.

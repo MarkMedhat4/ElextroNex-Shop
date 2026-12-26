@@ -40,7 +40,7 @@ export function ProductForm({ initial, categories }: { initial: ProductFormData;
       <div className="sm:col-span-2"><Field label="English description"><Textarea name="description_en" defaultValue={initial.description_en} /></Field></div>
       <div className="sm:col-span-2"><Field label="Arabic description"><Textarea name="description_ar" defaultValue={initial.description_ar} dir="rtl" /></Field></div>
       <div className="sm:col-span-2"><Field label="Specifications (one per line, “Name: value”)"><Textarea name="specs" defaultValue={initial.specs} dir="auto" /></Field></div>
-      <div className="sm:col-span-2"><Field label="Add / replace main image (JPG, PNG, WebP, ≤ 5 MB)" error={undefined}><input name="image" type="file" accept="image/png,image/jpeg,image/webp" className="text-sm file:me-3 file:h-11 file:border-0 file:bg-sky-100 file:px-4 file:font-semibold file:text-navy" /></Field></div>
+      <div className="sm:col-span-2"><Field label="Add / replace main image (JPG, PNG, WebP, ≤ 4 MB)" error={undefined}><input name="image" type="file" accept="image/png,image/jpeg,image/webp" className="text-sm file:me-3 file:h-11 file:border-0 file:bg-sky-100 file:px-4 file:font-semibold file:text-navy" /></Field></div>
       <Button size="lg" disabled={pending} className="sm:col-span-2 sm:w-fit">{pending ? "Saving…" : "Save product"}</Button>
     </form>
   );

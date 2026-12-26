@@ -1,7 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+// Vercel rejects request bodies over 4.5 MB, so uploads stay below that.
+export const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
 /** Identifies an image by its magic bytes (never trusts the client-provided type or extension). */
 export function sniffImage(buf: Uint8Array): { mime: "image/jpeg" | "image/png" | "image/webp"; ext: "jpg" | "png" | "webp" } | null {
@@ -20,4 +21,9 @@ export async function checkImageFile(file: FormDataEntryValue | null): Promise<U
   const kind = sniffImage(bytes);
   if (!kind) return { ok: false, reason: "bad_type" };
   return { ok: true, bytes, mime: kind.mime, ext: kind.ext, path: (prefix) => `${prefix}/${randomUUID()}.${kind.ext}` };
+}
+
+export function sniffAttachment(buf: Uint8Array): { mime: string; ext: string } | null {
+  if (buf.length > 12 && String.fromCharCode(...buf.slice(0, 5)) === "%PDF-") return { mime: "application/pdf", ext: "pdf" };
+  return sniffImage(buf);
 }

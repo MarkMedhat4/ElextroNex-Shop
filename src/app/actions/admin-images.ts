@@ -8,7 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 const schema = z.object({ productId: z.uuid(), imageId: z.uuid(), op: z.enum(["primary", "order", "unlink"]), order: z.coerce.number().int().min(0).max(999) });
 
 export async function manageImage(fd: FormData) {
-  const admin = await getAdminOrNull();
+  const admin = await getAdminOrNull("catalog");
   if (!admin) throw new Error("FORBIDDEN");
   const p = schema.safeParse(Object.fromEntries(fd));
   if (!p.success) return;

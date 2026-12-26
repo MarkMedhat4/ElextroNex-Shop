@@ -11,7 +11,7 @@ const STATUS = ["pending", "confirmed", "processing", "shipped", "delivered", "c
 const PAY = ["unpaid", "pending_verification", "paid", "rejected", "refunded"];
 
 export default async function AdminOrders({ searchParams }: PageProps<"/admin/orders">) {
-  await requireAdmin();
+  await requireAdmin("orders");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60).replace(/[%_,()\\]/g, " ") : "";
   const status = typeof sp.status === "string" && STATUS.includes(sp.status) ? sp.status : "";

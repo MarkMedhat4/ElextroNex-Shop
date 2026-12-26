@@ -9,6 +9,8 @@ import { Container, Section, SectionHeader } from "@/components/ui/section";
 import { ProductGrid } from "@/components/shop/product-card";
 import { getCategories, getProductsByCategory, listProducts } from "@/lib/shop/queries";
 import { BUSINESS, whatsappLink } from "@/lib/business";
+import { ServiceGrid } from "@/components/services/service-grid";
+import { getServices } from "@/lib/services/queries";
 
 const ROWS = ["electronic-components", "microcontrollers-boards", "sensors", "modules-displays", "robotics-kits"] as const;
 
@@ -16,8 +18,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const [cats, featured, newest, best, ...rows] = await Promise.all([
-    getCategories(), listProducts({ featured: true, limit: 4 }), listProducts({ limit: 4 }), listProducts({ sort: "sold_count", limit: 4 }),
+  const [services, cats, featured, newest, best, ...rows] = await Promise.all([
+    getServices(), getCategories(), listProducts({ featured: true, limit: 4 }), listProducts({ limit: 4 }), listProducts({ sort: "sold_count", limit: 4 }),
     ...ROWS.map((s) => getProductsByCategory(s, 4)),
   ]);
   const bestSellers = best.filter((p) => p.sold_count > 0);
@@ -34,6 +36,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={`/${lang}/products`} size="lg">{t.common.shopNow}</ButtonLink>
               <ButtonLink href={`/${lang}/categories`} size="lg" variant="outline">{t.common.explore}</ButtonLink>
+              <ButtonLink href={`/${lang}/services`} size="lg" variant="ghost">{t.nav.services}</ButtonLink>
             </div>
           </div>
           <div className="reveal mx-auto w-full max-w-md">
@@ -47,7 +50,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Section>
         <SectionHeader title={t.home.categories} action={<Link href={`/${lang}/categories`} className="text-sm font-semibold text-navy hover:underline">{t.common.viewAll}</Link>} />
         <ul className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-5">
-          {cats.map((c) => (
+          {cats.filter((c) => !c.parent_id).map((c) => (
             <li key={c.id}>
               <Link href={`/${lang}/products?category=${c.slug}`} className="flex h-full flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-border bg-white p-5 shadow-card transition-all hover:-translate-y-0.5 hover:border-sky hover:shadow-pop">
                 <span className="font-semibold leading-snug text-navy">{lang === "ar" ? c.name_ar : c.name_en}</span>
@@ -56,6 +59,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section tone="muted">
+        <SectionHeader title={t.services.title} text={t.services.subtitle} action={<Link href={`/${lang}/services`} className="text-sm font-semibold text-navy hover:underline">{t.common.viewAll}</Link>} />
+        <ServiceGrid services={services} lang={lang} t={t} />
       </Section>
 
       {([[t.home.featured, featured], [t.home.newArrivals, newest], [t.home.bestSellers, bestSellers]] as const).map(([title, list], i) =>

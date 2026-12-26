@@ -11,7 +11,7 @@ export const metadata = { title: "Products" };
 const PAGE = 50;
 
 export default async function AdminProducts({ searchParams }: PageProps<"/admin/products">) {
-  await requireAdmin();
+  await requireAdmin("catalog");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const status = typeof sp.status === "string" && ["draft", "active", "archived"].includes(sp.status) ? sp.status : "";

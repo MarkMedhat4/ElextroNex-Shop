@@ -2,6 +2,7 @@
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { placeOrder } from "@/app/actions/orders";
+import { quoteCoupon } from "@/app/actions/cart";
 import { cartActions } from "@/lib/shop/stores";
 import { usePricedCart } from "./cart-view";
 import { formatEgp } from "@/lib/money";
@@ -23,6 +24,10 @@ export function CheckoutForm({ lang, t, loggedIn, defaults, shipping }: { lang: 
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [pending, start] = useTransition();
+  const [code, setCode] = useState("");
+  const [coupon, setCoupon] = useState<{ code: string; discount_cents: number; for: number } | null>(null);
+  const [couponMsg, setCouponMsg] = useState<string | null>(null);
+  const [checking, startCheck] = useTransition();
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const shipFee = useMemo(() => (!form.governorate ? null : shipping.free_governorates.map((g) => g.toLowerCase()).includes(form.governorate.toLowerCase()) ? 0 : shipping.standard_fee_cents), [form.governorate, shipping]);
@@ -42,23 +47,42 @@ export function CheckoutForm({ lang, t, loggedIn, defaults, shipping }: { lang: 
   };
   const confirm = () => start(async () => {
     setError(null);
-    const res = await placeOrder({ lang, lines: valid.map((l) => ({ id: l.id, qty: l.qty })), method, shipping: { ...form, country: "Egypt" } });
+    const res = await placeOrder({ lang, lines: valid.map((l) => ({ id: l.id, qty: l.qty })), method, shipping: { ...form, country: "Egypt" }, ...(applied && { coupon: applied.code }) });
     if (!res.ok) { setError(res.message); if (res.fieldErrors) { setFieldErrors(res.fieldErrors); setStep("form"); } return; }
     cartActions.clear();
     router.push(`/${lang}/account/orders/${res.orderId}?new=1`);
   });
 
-  const total = shipFee === null ? null : subtotal_cents + shipFee;
+  // A quote only counts while the cart it was made for is unchanged.
+  const applied = coupon && coupon.for === subtotal_cents ? coupon : null;
+  const discount = applied?.discount_cents ?? 0;
+  const total = shipFee === null ? null : subtotal_cents - discount + shipFee;
+  const applyCoupon = () => startCheck(async () => {
+    setCouponMsg(null);
+    const res = await quoteCoupon({ lang, code, lines: valid.map((l) => ({ id: l.id, qty: l.qty })) });
+    if (res.ok) setCoupon({ code: res.code, discount_cents: res.discount_cents, for: subtotal_cents });
+    else { setCoupon(null); setCouponMsg(res.message); }
+  });
   const summary = (
     <aside className="h-fit rounded-[var(--radius-card)] border border-border bg-white p-6 shadow-card lg:sticky lg:top-24">
       <h2 className="mb-4 text-lg font-bold text-navy">{t.checkout.summary}</h2>
       <ul className="mb-4 flex flex-col gap-2 text-sm">
         {lines.map((l) => l.product && <li key={l.id} className="flex justify-between gap-3"><span className="min-w-0 truncate">{productName(l.product, lang)} × {l.qty}</span><span className="font-medium">{formatEgp(l.line_total_cents, lang)}</span></li>)}
       </ul>
+      <div className="mb-4 border-t border-border pt-4">
+        <label htmlFor="c_code" className="text-sm font-medium">{t.coupon.label}</label>
+        <div className="mt-1.5 flex gap-2">
+          <Input id="c_code" value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); applyCoupon(); } }} maxLength={30} dir="ltr" className="uppercase" />
+          <Button type="button" variant="outline" disabled={checking || !code.trim() || !valid.length} onClick={applyCoupon}>{t.coupon.apply}</Button>
+        </div>
+        {couponMsg && <p role="alert" className="mt-1.5 text-xs font-medium text-danger">{couponMsg}</p>}
+        {applied && <p role="status" className="mt-1.5 text-xs font-medium text-success">{t.coupon.applied}: <bdi>{applied.code}</bdi></p>}
+      </div>
       <dl className="flex flex-col gap-2 border-t border-border pt-4 text-sm">
         <div className="flex justify-between"><dt>{t.common.subtotal}</dt><dd>{formatEgp(subtotal_cents, lang)}</dd></div>
+        {discount > 0 && <div className="flex justify-between text-success"><dt>{t.common.discount}</dt><dd>−{formatEgp(discount, lang)}</dd></div>}
         <div className="flex justify-between"><dt>{t.common.delivery}</dt><dd>{shipFee === null ? "—" : shipFee === 0 ? t.common.free : formatEgp(shipFee, lang)}</dd></div>
-        <div className="flex justify-between border-t border-border pt-3 text-base font-bold text-navy"><dt>{t.common.total}</dt><dd>{total === null ? formatEgp(subtotal_cents, lang) : formatEgp(total, lang)}</dd></div>
+        <div className="flex justify-between border-t border-border pt-3 text-base font-bold text-navy"><dt>{t.common.total}</dt><dd>{formatEgp(total ?? subtotal_cents - discount, lang)}</dd></div>
       </dl>
       <p className="mt-3 text-xs text-muted-foreground">{t.checkout.asksAswan}</p>
     </aside>

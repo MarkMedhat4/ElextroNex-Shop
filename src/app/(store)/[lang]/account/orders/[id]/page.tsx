@@ -24,7 +24,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/[l
   if (!user) redirect(`/${lang}/account/login?next=${encodeURIComponent(`/${lang}/account/orders/${id}`)}`);
   const t = getDictionary(lang);
   const sb = await createClient(); // RLS: only the owner can read this order
-  const { data: o } = await sb.from("orders").select("*").eq("id", id).maybeSingle();
+  const { data: o } = await sb.from("orders").select("id,order_no,status,payment_status,payment_method,created_at,tracking_number,subtotal_cents,discount_cents,shipping_cents,extra_shipping_cents,extra_shipping_status,total_cents").eq("id", id).maybeSingle();
   if (!o) notFound();
   const [{ data: items }, { data: pay }, { count: proofs }] = await Promise.all([
     sb.from("order_items").select("*").eq("order_id", id).order("sku"),

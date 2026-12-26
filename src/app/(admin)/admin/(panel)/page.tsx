@@ -1,13 +1,16 @@
 import { requireAdmin } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { AdminTitle, Stat, Table } from "@/components/admin/ui";
+import { AdminTitle, Flash, Stat, Table } from "@/components/admin/ui";
+import { can } from "@/lib/admin-roles";
 import { formatEgp } from "@/lib/money";
 import Link from "next/link";
 
 export const metadata = { title: "Overview" };
 
-export default async function AdminHome() {
-  await requireAdmin();
+export default async function AdminHome({ searchParams }: PageProps<"/admin">) {
+  const admin = await requireAdmin();
+  const denied = (await searchParams).denied === "1";
+  const money = can(admin.role, "analytics");
   const db = createAdminClient();
   const count = async (q: PromiseLike<{ count: number | null }>) => (await q).count ?? 0;
   const head = { count: "exact" as const, head: true };
@@ -19,18 +22,21 @@ export default async function AdminHome() {
     count(db.from("products").select("id", head).neq("status", "archived")),
     count(db.from("products").select("id", head).eq("track_inventory", true).eq("stock_quantity", 0).neq("status", "archived")),
     count(db.from("profiles").select("id", head)),
-    db.from("orders").select("total_cents").eq("payment_status", "paid"),
+    db.rpc("admin_analytics"),
     db.from("orders").select("id,order_no,first_name,last_name,total_cents,status,payment_status,created_at").order("created_at", { ascending: false }).limit(8),
   ]);
-  const revenue = (rev.data ?? []).reduce((s, o) => s + o.total_cents, 0);
+  // The database function is not capped at the API row limit; fall back to a plain sum before migration 0009.
+  let revenue = (rev.data as { revenue_cents?: number } | null)?.revenue_cents;
+  if (revenue === undefined) revenue = ((await db.from("orders").select("total_cents").eq("payment_status", "paid")).data ?? []).reduce((s, o) => s + o.total_cents, 0);
   return (
     <>
       <AdminTitle title="Overview" />
+      <Flash message={denied ? "Your role does not allow that page." : undefined} />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Stat label="Total orders" value={orders} /><Stat label="New orders" value={fresh} tone={fresh ? "warn" : undefined} />
         <Stat label="Pending payments" value={pending} tone={pending ? "warn" : undefined} /><Stat label="Confirmed payments" value={confirmed} tone="ok" />
         <Stat label="Total products" value={products} /><Stat label="Out of stock" value={out} tone={out ? "warn" : undefined} />
-        <Stat label="Customers" value={customers} /><Stat label="Revenue (paid orders)" value={formatEgp(revenue)} tone="ok" />
+        <Stat label="Customers" value={customers} />{money && <Stat label="Revenue (paid orders)" value={formatEgp(revenue)} tone="ok" />}
       </div>
       <h2 className="mb-3 mt-10 text-lg font-bold text-navy">Recent orders</h2>
       <Table head={["Order", "Customer", "Status", "Payment", "Total"]}>

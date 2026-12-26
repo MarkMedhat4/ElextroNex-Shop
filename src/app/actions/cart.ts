@@ -1,7 +1,12 @@
 "use server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { cartLinesSchema } from "@/lib/validation/schemas";
+import { cartLinesSchema, couponCodeSchema, lang as langSchema } from "@/lib/validation/schemas";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getUser } from "@/lib/auth";
+import { rateLimit } from "@/lib/security";
+import { getDictionary } from "@/lib/i18n";
+import { couponError } from "@/lib/shop/coupons";
 import { PRODUCT_COLUMNS, isAvailable, type Product } from "@/lib/shop/types";
 import { getShippingSettings } from "@/lib/shop/queries";
 
@@ -48,3 +53,20 @@ export async function searchForKit(q: unknown): Promise<Product[]> {
 }
 
 export async function getShippingConfig() { return getShippingSettings(); }
+
+/** Preview of a discount code. The order function recalculates it, so this is display only. */
+export async function quoteCoupon(input: unknown): Promise<{ ok: true; code: string; discount_cents: number } | { ok: false; message: string }> {
+  const p = z.object({ lang: langSchema, code: z.string().max(40), lines: cartLinesSchema.min(1) }).safeParse(input);
+  const t = getDictionary(p.success ? p.data.lang : "en");
+  const invalid = { ok: false as const, message: t.coupon.errors.invalid };
+  const code = couponCodeSchema.safeParse(p.success ? p.data.code : "");
+  if (!p.success || !code.success) return invalid;
+  const user = await getUser();
+  if (!user) return { ok: false, message: t.checkout.loginRequired };
+  if (!(await rateLimit(`coupon:${user.id}`, 30, 3600))) return { ok: false, message: t.account.tooMany };
+  const { subtotal_cents, lines } = await getCartDetails(p.data.lines);
+  const items = lines.filter((l) => l.product && l.available).reduce((n, l) => n + l.qty, 0);
+  const { data, error } = await createAdminClient().rpc("coupon_discount", { p_code: code.data, p_user: user.id, p_subtotal: subtotal_cents, p_items: items });
+  if (error) return { ok: false, message: couponError(error.message, t) ?? t.coupon.errors.invalid };
+  return { ok: true, code: code.data, discount_cents: data as number };
+}

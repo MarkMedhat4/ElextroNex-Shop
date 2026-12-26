@@ -8,12 +8,15 @@ const norm = (r: Row): Product => ({ ...r, categories: Array.isArray(r.categorie
 export async function getCategories(): Promise<(Category & { count: number })[]> {
   const sb = await createClient();
   const [{ data: cats }, { data: prods }] = await Promise.all([
-    sb.from("categories").select("id,slug,name_en,name_ar,sort_order").order("sort_order"),
+    // "*" also works before migration 0006 adds parent_id.
+    sb.from("categories").select("*").order("sort_order"),
     sb.from("products").select("category_id"),
   ]);
   const counts = new Map<string, number>();
   (prods ?? []).forEach((p) => p.category_id && counts.set(p.category_id, (counts.get(p.category_id) ?? 0) + 1));
-  return (cats ?? []).map((c) => ({ ...c, count: counts.get(c.id) ?? 0 }));
+  const list = (cats ?? []) as Category[];
+  // A parent category counts its sub-categories' products too.
+  return list.map((c) => ({ ...c, count: (counts.get(c.id) ?? 0) + list.filter((s) => s.parent_id === c.id).reduce((n, s) => n + (counts.get(s.id) ?? 0), 0) }));
 }
 
 export interface SearchParams { q?: string; category?: string; sort?: string; inStock?: boolean; min?: number; max?: number; page?: number; pageSize?: number }
@@ -61,8 +64,9 @@ export async function getRelated(product: Product, limit = 4) {
 const DEFAULT_SHIPPING = { standard_fee_cents: 15000, free_governorates: ["Aswan", "أسوان"], carrier_label: "Aramex checkpoint delivery" };
 
 export async function getShippingSettings() {
+  // Outside the try: cookies() must be able to mark the page as dynamic.
+  const sb = await createClient();
   try {
-    const sb = await createClient();
     const { data } = await sb.from("shipping_settings").select("standard_fee_cents,free_governorates,carrier_label").eq("id", 1).single();
     return data ?? DEFAULT_SHIPPING;
   } catch {

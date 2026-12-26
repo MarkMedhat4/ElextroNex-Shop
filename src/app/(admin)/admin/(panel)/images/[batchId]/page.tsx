@@ -9,7 +9,7 @@ import { Workspace } from "@/components/admin/import/workspace";
 export const metadata = { title: "Import batch" };
 
 export default async function BatchPage({ params }: PageProps<"/admin/images/[batchId]">) {
-  await requireAdmin();
+  await requireAdmin("catalog");
   const { batchId } = await params;
   if (!z.uuid().safeParse(batchId).success) notFound();
   const { data } = await createAdminClient().from("import_batches").select("name,config").eq("id", batchId).maybeSingle();

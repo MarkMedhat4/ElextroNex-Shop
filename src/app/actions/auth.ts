@@ -53,7 +53,7 @@ export async function updateProfileAction(_: unknown, fd: FormData): Promise<Act
   if (!parsed.success) return { ok: false, message: t.common.error, fieldErrors: fieldErrorsOf(parsed.error) };
   const { error } = await createAdminClient().from("profiles").update({ ...parsed.data, preferred_lang: lang }).eq("id", user.id);
   if (error) return { ok: false, message: t.common.error };
-  revalidatePath(`/${lang}/account`);
+  revalidatePath(`/${lang}/account`, "layout");
   return { ok: true };
 }
 
@@ -68,7 +68,7 @@ export async function addAddressAction(_: unknown, fd: FormData): Promise<Action
   if ((count ?? 0) >= 10) return { ok: false, message: t.common.error };
   const { error } = await admin.from("customer_addresses").insert({ ...parsed.data, user_id: user.id, is_default: (count ?? 0) === 0 });
   if (error) return { ok: false, message: t.common.error };
-  revalidatePath(`/${lang}/account`);
+  revalidatePath(`/${lang}/account`, "layout");
   return { ok: true };
 }
 
@@ -77,5 +77,5 @@ export async function deleteAddressAction(fd: FormData) {
   const user = await requireUser(lang);
   const id = z.uuid().safeParse(str(fd, "id"));
   if (id.success) await createAdminClient().from("customer_addresses").delete().eq("id", id.data).eq("user_id", user.id);
-  revalidatePath(`/${lang}/account`);
+  revalidatePath(`/${lang}/account`, "layout");
 }

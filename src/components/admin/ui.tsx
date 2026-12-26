@@ -13,3 +13,10 @@ export function Table({ head, children }: { head: string[]; children: ReactNode 
     </div>
   );
 }
+/** Shown when a V2 screen is opened before its database migration has been applied. */
+export function MigrationNotice({ file }: { file: string }) {
+  return <p role="alert" className="rounded-lg border border-accent bg-amber-50 p-4 text-sm text-navy">This screen needs the database migration <code dir="ltr">supabase/migrations/{file}</code>. Run it in the Supabase SQL editor (see docs/DEPLOYMENT.md), then reload.</p>;
+}
+export function Flash({ message }: { message?: string | string[] }) {
+  return typeof message === "string" && message ? <p role="status" className="mb-4 rounded-lg border border-sky/40 bg-sky-50 px-4 py-3 text-sm text-navy">{message.slice(0, 200)}</p> : null;
+}

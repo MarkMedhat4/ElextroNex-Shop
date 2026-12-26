@@ -10,7 +10,7 @@ import { IndexExisting } from "@/components/admin/import/index-existing";
 export const metadata = { title: "Image importer" };
 
 export default async function ImagesPage() {
-  await requireAdmin();
+  await requireAdmin("catalog");
   const db = createAdminClient();
   const [batches, counts, unhashed] = await Promise.all([
     db.from("import_batches").select("id,name,status,total_files,created_at,completed_at").order("created_at", { ascending: false }).limit(50),

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/env";
+import { can, toRole, type Capability, type Role } from "@/lib/admin-roles";
 
 export async function getUser() {
   if (!isSupabaseConfigured()) return null; // unconfigured environment: nobody is signed in (fails closed for admin)
@@ -17,22 +18,32 @@ export async function requireUser(lang: string) {
   return user;
 }
 
-/** True only if the user id exists in admin_users (checked with the service role). */
-export async function isAdminUser(userId: string): Promise<boolean> {
-  const { data } = await createAdminClient().from("admin_users").select("user_id").eq("user_id", userId).maybeSingle();
-  return Boolean(data);
+/** The admin's role, or null when the user is not in admin_users (checked with the service role). */
+export async function getAdminRole(userId: string): Promise<Role | null> {
+  const { data } = await createAdminClient().from("admin_users").select("*").eq("user_id", userId).maybeSingle();
+  return data ? toRole((data as { role?: unknown }).role) : null;
 }
 
-/** Server-side admin authorization. Call in EVERY admin page, action and route. */
-export async function requireAdmin() {
+export async function isAdminUser(userId: string): Promise<boolean> {
+  return (await getAdminRole(userId)) !== null;
+}
+
+/**
+ * Server-side admin authorization. Call in EVERY admin page.
+ * Signed-out and non-admin users go to the login page; an admin without the capability goes to the overview.
+ */
+export async function requireAdmin(cap?: Capability) {
   const user = await getUser();
-  if (!user || !(await isAdminUser(user.id))) redirect("/admin/login");
-  return user;
+  const role = user ? await getAdminRole(user.id) : null;
+  if (!user || !role) redirect("/admin/login");
+  if (cap && !can(role, cap)) redirect("/admin?denied=1");
+  return Object.assign(user, { role });
 }
 
 /** For route handlers / actions that must not redirect. */
-export async function getAdminOrNull() {
+export async function getAdminOrNull(cap?: Capability) {
   const user = await getUser();
-  if (!user || !(await isAdminUser(user.id))) return null;
-  return user;
+  const role = user ? await getAdminRole(user.id) : null;
+  if (!user || !role || (cap && !can(role, cap))) return null;
+  return Object.assign(user, { role });
 }
